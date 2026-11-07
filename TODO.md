@@ -1,1 +1,3 @@
 - [ ] Try to reimplement as much sorting algos as you can
+- [ ] Understand What disorder means
+- [ ] Understand how disorder could influenece algorithm selection
