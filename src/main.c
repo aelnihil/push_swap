@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 10:55:57 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 10:57:24 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/13 18:15:06 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ static void	init_state(t_bench *state)
 	state->rrr = 0;
 }
 
+void debug_print_stacks(t_stack*, t_stack*);
+
 int	main(int ac, char **av)
 {
 	t_stack	a;
@@ -48,14 +50,19 @@ int	main(int ac, char **av)
 		ft_puterr("Error\n");
 		return (1);
 	}
-    t_node *tmp = a.top;
-    while (1) 
-    {
-        ft_printf("%d\n",tmp->value);
-        tmp = tmp->next;
-		if (tmp == a.top)
-			break;
-    }
+	// DEBUGGING START
+	debug_print_stacks(&a, &b);
+	push_to(&b, &a);
+	debug_print_stacks(&a, &b);
+	push_to(&a, &b);
+	debug_print_stacks(&a, &b);
+	push_to(&b, &a);
+	debug_print_stacks(&a, &b);
+	push_to(&b, &a);
+	debug_print_stacks(&a, &b);
+	push_to(&a, &b);
+	debug_print_stacks(&a, &b);
+	// DEBUGGING ENDS
 	stack_free(&a);
 	stack_free(&b);
     ft_printf("%s\n",state.strategie);

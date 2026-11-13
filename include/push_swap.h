@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 09:31:34 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/13 18:08:49 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,10 @@ void		stack_init(t_stack *s);
 t_node		*new_node(int value);
 void		stack_free(t_stack *s);
 void		push_bottom(t_stack *s, t_node *node);
+void		push_top(t_stack *s, t_node *node);
 int			stack_has(t_stack *s, int value);
 
+void		push_to(t_stack *dest, t_stack *src);
 size_t		calc_rots_top(t_stack *stack, t_node *node);
 size_t		calc_rots_bottom(t_stack *stack, t_node *node);
 

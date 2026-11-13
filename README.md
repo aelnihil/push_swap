@@ -104,3 +104,4 @@ Normalize Operations (Compression):
 ```prompt
 I want a web app that will help me visualize push_swap by manually pressing buttons to perform push_swap's commands untill I the strategy to go with. I want the app to provide functionality of generating random numbers of n lengths that are distinct, and I want it to keep a log of the actions I performed that can be cleared, the app should also allow for custom numbers input that should be validated to see if any numbers are repeated. make it simple app with smooth animations to visualize the rotation, swapping and pushing
 ```
+![push swap visulaizer by claude](https://push-swap-visualizer.netlify.app/screenshot.png)
