@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/10 16:48:29 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 11:14:08 by ael-hamr         ###   ########.fr       */
+/*   Created: 2026/11/10 10:55:57 by ael-hamr          #+#    #+#             */
+/*   Updated: 2026/11/13 18:32:25 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ static void	init_state(t_bench *state)
 	state->rrr = 0;
 }
 
+void debug_print_stacks(t_stack*, t_stack*);
 static void	init_once(t_bench *state, t_stack *a, t_stack *b)
 {
 	init_state(state);
@@ -60,14 +61,21 @@ int	main(int ac, char **av)
 		ft_puterr("Error\n");
 		return (1);
 	}
-	tmp = a.top;
-	while (1)
-	{
-		ft_printf("%d\n", tmp->value);
-		tmp = tmp->next;
-		if (tmp == a.top)
-			break ;
-	}
-	free_stacks(&a, &b);
+	// DEBUGGING START
+	debug_print_stacks(&a, &b);
+	push_to(&b, &a);
+	debug_print_stacks(&a, &b);
+	push_to(&a, &b);
+	debug_print_stacks(&a, &b);
+	push_to(&b, &a);
+	debug_print_stacks(&a, &b);
+	push_to(&b, &a);
+	debug_print_stacks(&a, &b);
+	push_to(&a, &b);
+	debug_print_stacks(&a, &b);
+	// DEBUGGING ENDS
+	stack_free(&a);
+	stack_free(&b);
+    ft_printf("%s\n",state.strategie);
 	return (0);
 }
