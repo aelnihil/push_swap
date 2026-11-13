@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 09:31:34 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/13 18:30:22 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 # define PUSH_SWAP_H
 
 # include "ft_printf.h"
-# include <unistd.h>
-# include <stdlib.h>
 # include <limits.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_node
 {
@@ -31,44 +31,45 @@ typedef struct s_node
 
 typedef struct s_bench
 {
-	char	*strategie;
-	int		bench;
-	size_t	total;
-	double	disorder;
-	size_t	sa;
-	size_t	sb;
-	size_t	ss;
-	size_t	pa;
-	size_t	pb;
-	size_t	ra;
-	size_t	rb;
-	size_t	rr;
-	size_t	rra;
-	size_t	rrb;
-	size_t	rrr;
-}			t_bench;
+	char			*strategie;
+	int				bench;
+	size_t			total;
+	double			disorder;
+	size_t			sa;
+	size_t			sb;
+	size_t			ss;
+	size_t			pa;
+	size_t			pb;
+	size_t			ra;
+	size_t			rb;
+	size_t			rr;
+	size_t			rra;
+	size_t			rrb;
+	size_t			rrr;
+}					t_bench;
 
 typedef struct s_stack
 {
-	size_t	size;
-	t_node	*top;
-	t_node	*bottom;
-}			t_stack;
+	size_t			size;
+	t_node			*top;
+	t_node			*bottom;
+}					t_stack;
 
-void		ft_puterr(const char *str);
-int			ft_memcmp(const void *s1, const void *s2, size_t n);
-int			parse_input(int ac, char **av, t_bench *bench, t_stack *a);
-int			parse_token(const char **s, int *out);
-const char	*skip_spaces(const char *s);
-void		stack_init(t_stack *s);
-t_node		*new_node(int value);
-void		stack_free(t_stack *s);
-void		push_bottom(t_stack *s, t_node *node);
-int			stack_has(t_stack *s, int value);
+void				ft_puterr(const char *str);
+int					ft_memcmp(const void *s1, const void *s2, size_t n);
+int					parse_input(int ac, char **av, t_bench *bench, t_stack *a);
+int					parse_token(const char **s, int *out);
+const char			*skip_spaces(const char *s);
+void				stack_init(t_stack *s);
+t_node				*new_node(int value);
+void				stack_free(t_stack *s);
+void				push_bottom(t_stack *s, t_node *node);
+int					stack_has(t_stack *s, int value);
 
-size_t		calc_rots_top(t_stack *stack, t_node *node);
-size_t		calc_rots_bottom(t_stack *stack, t_node *node);
+double				compute_disorder(int *a, int size);
+size_t				calc_rots_top(t_stack *stack, t_node *node);
+size_t				calc_rots_bottom(t_stack *stack, t_node *node);
 
-int			ft_ceil(double n);
+int					ft_ceil(double n);
 
 #endif
