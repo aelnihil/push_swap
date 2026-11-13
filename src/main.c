@@ -6,13 +6,13 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 10:55:57 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/10 14:40:34 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/13 10:57:24 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	init_state(t_state *state)
+static void	init_state(t_bench *state)
 {
 	state->strategie = "adaptive";
 	state->bench = 0;
@@ -35,7 +35,7 @@ int	main(int ac, char **av)
 {
 	t_stack	a;
 	t_stack	b;
-	t_state	state;
+	t_bench	state;
 
 	if (ac == 1)
 		return (0);
@@ -49,10 +49,12 @@ int	main(int ac, char **av)
 		return (1);
 	}
     t_node *tmp = a.top;
-    while (tmp)
+    while (1) 
     {
         ft_printf("%d\n",tmp->value);
         tmp = tmp->next;
+		if (tmp == a.top)
+			break;
     }
 	stack_free(&a);
 	stack_free(&b);

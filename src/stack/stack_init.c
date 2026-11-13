@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 08:09:41 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 08:23:48 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/13 10:48:03 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,16 @@ void	stack_free(t_stack *s)
 {
 	t_node	*cur;
 	t_node	*next;
+	size_t	i;
 
 	cur = s->top;
-	while (cur)
+	i = 0;
+	while (i < s->size)
 	{
 		next = cur->next;
 		free(cur);
 		cur = next;
+		i++;
 	}
 	stack_init(s);
 }

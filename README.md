@@ -33,7 +33,7 @@ sort_3(stack):
 
 ```
 // get target from b to a
-get_target_max(n, stack):
+get_target_max(n, stack_a):
 	found_a_target? = 0;
 	foreach node in stack:
 		if node > n:
@@ -48,9 +48,9 @@ get_target_max(n, stack):
 
 ```
 // get target from a to b
-get_target_min(n, stack):
+get_target_min(n, stack_b):
 	found_a_target? = 0;
-	foreach node in stack:
+	foreach node in stack_b:
 		if node < n:
 			if found_a_target && node > n->target:
 				n->target = node
@@ -90,6 +90,7 @@ get_node_down_rotatation():
 ```
 
 ```
+when calculating the cost for a + b, we should check the direction of both, if both had the same rotation type we cancel min(a, b) + abs(a - b)
 Normalize Operations (Compression):
 	if pa, pb | pb, pa -> remove both
 	if ra, rb -> replace with rr
