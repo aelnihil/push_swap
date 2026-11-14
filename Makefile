@@ -4,7 +4,7 @@ HEADER_NAME=include/push_swap.h
 PRINTF_ARCHIVE=printf/libftprintf.a
 PRINTF_HEADER=printf/include
 FLAGS= -Wall -Wextra -Werror -g -fsanitize=address
-SRC_RAW = debugging.c main.c stack/stack_init.c stack/stack_basic_op.c operations/sa.c operations/sb.c operations/ss.c operations/push_to.c utils/ft_puterr.c parser.c utils/ft_memcmp.c utils/parse_number.c utils/stack_info.c utils/ft_ceil.c
+SRC_RAW = debugging.c main.c stack/stack_init.c stack/stack_basic_op.c operations/sa.c operations/sb.c operations/rotate.c operations/push_to.c utils/ft_puterr.c parser.c utils/ft_memcmp.c utils/parse_number.c utils/stack_info.c utils/ft_ceil.c
 SRC = $(addprefix src/, $(SRC_RAW))
 
 OBJ= $(SRC:.c=.o)
