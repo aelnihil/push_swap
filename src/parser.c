@@ -54,7 +54,7 @@ static int	fill_from_arg(const char *s, t_stack *a)
 		if (parse_token(&s, &value) || push_value(a, value))
 			return (1);
 		count++;
-		s = skip_spaces(s);
+        s = skip_spaces(s);
 	}
 	return (count == 0);
 }

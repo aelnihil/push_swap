@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 10:55:57 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 18:32:25 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/13 18:45:00 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static void	init_state(t_bench *state)
 	state->rrr = 0;
 }
 
-void debug_print_stacks(t_stack*, t_stack*);
+void		debug_print_stacks(t_stack *, t_stack *);
 static void	init_once(t_bench *state, t_stack *a, t_stack *b)
 {
 	init_state(state);
@@ -50,7 +50,6 @@ int	main(int ac, char **av)
 	t_stack	a;
 	t_stack	b;
 	t_bench	state;
-	t_node	*tmp;
 
 	if (ac == 1)
 		return (0);
@@ -76,6 +75,6 @@ int	main(int ac, char **av)
 	// DEBUGGING ENDS
 	stack_free(&a);
 	stack_free(&b);
-    ft_printf("%s\n",state.strategie);
+	ft_printf("%s\n", state.strategie);
 	return (0);
 }
