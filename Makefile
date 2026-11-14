@@ -1,30 +1,55 @@
-NAME=push_swap
-HEADER_PATH=include
-HEADER_NAME=include/push_swap.h
-PRINTF_ARCHIVE=printf/libftprintf.a
-PRINTF_HEADER=printf/include
-FLAGS= -Wall -Wextra -Werror -g -fsanitize=address
-SRC_RAW = debugging.c main.c stack/stack_init.c stack/stack_basic_op.c operations/swap.c operations/reverse_rotate.c operations/rotate.c operations/push_to.c utils/ft_puterr.c parser.c utils/ft_memcmp.c utils/parse_number.c utils/stack_info.c utils/ft_ceil.c helpers/disorder.c sorting/sort_3.c
+NAME = push_swap
+
+CC = cc
+FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
+
+HEADER_PATH = include
+LIBFT_HEADER = libft
+PRINTF_HEADER = libft/ft_printf/include
+
+LIBFT_ARCHIVE = libft/combinedlib.a
+
+SRC_RAW = debugging.c \
+	main.c \
+	stack/stack_init.c \
+	stack/stack_basic_op.c \
+	operations/swap.c \
+	operations/reverse_rotate.c \
+	operations/rotate.c \
+	operations/push_to.c \
+	utils/ft_puterr.c \
+	parser.c \
+	utils/ft_memcmp.c \
+	utils/parse_number.c \
+	utils/stack_info.c \
+	utils/ft_ceil.c \
+	helpers/disorder.c \
+	sorting/sort_3.c \
+	helpers/calc_rots_bottom.c \
+	helpers/calc_rots_top.c
+
 SRC = $(addprefix src/, $(SRC_RAW))
+OBJ = $(SRC:.c=.o)
 
-OBJ= $(SRC:.c=.o)
+all: $(NAME)
 
-all : $(NAME)
+$(LIBFT_ARCHIVE):
+	$(MAKE) -C libft
 
-$(NAME) : $(OBJ)
-	cc $(FLAGS) -I$(HEADER_PATH) -I$(PRINTF_HEADER) $^ $(PRINTF_ARCHIVE) -o $@
+$(NAME): $(LIBFT_ARCHIVE) $(OBJ)
+	$(CC) $(FLAGS) -I$(HEADER_PATH) -I$(LIBFT_HEADER) -I$(PRINTF_HEADER) $(OBJ) $(LIBFT_ARCHIVE) -o $(NAME)
 
-%.o : %.c $(HEADER_NAME)
-	make -C ./printf
-	cc $(FLAGS) -I$(HEADER_PATH) -I$(PRINTF_HEADER) -c $< -o $@
+%.o: %.c include/push_swap.h
+	$(CC) $(FLAGS) -I$(HEADER_PATH) -I$(LIBFT_HEADER) -I$(PRINTF_HEADER) -c $< -o $@
 
-clean :
-	make -C ./printf clean
+clean:
 	rm -f $(OBJ)
+	$(MAKE) -C libft clean
 
-fclean : clean
-	make -C ./printf fclean
+fclean: clean
 	rm -f $(NAME)
-re : fclean all
+	$(MAKE) -C libft fclean
+
+re: fclean all
 
 .PHONY: clean
