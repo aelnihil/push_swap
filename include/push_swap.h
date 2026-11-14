@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/14 09:56:04 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/14 10:01:50 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,11 +57,11 @@ typedef struct s_stack
 
 typedef struct s_disorder
 {
-	int	disroder;
 	int	total_pairs;
+	int mistakes;
 	int	i;
 	int	j;
-}
+} t_disorder;
 
 void				ft_puterr(const char *str);
 int					ft_memcmp(const void *s1, const void *s2, size_t n);
@@ -97,5 +97,7 @@ size_t				calc_rots_top(t_stack *stack, t_node *node);
 size_t				calc_rots_bottom(t_stack *stack, t_node *node);
 
 int					ft_ceil(double n);
+
+void				sort_3(t_stack *s);
 
 #endif
