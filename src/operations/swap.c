@@ -1,31 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sa.c                                               :+:      :+:    :+:   */
+/*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 10:10:58 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 18:48:29 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/14 08:28:14 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap_stack(t_stack *stack)
+void	swap(t_stack *s)
 {
 	t_node	*first;
 	t_node	*second;
 
-	if (stack->size < 2)
+	if (s->size < 2)
 		return ;
-	first = stack->top;
+	else if (s->size == 2)
+		return (rotate(s));
+	first = s->top;
 	second = first->next;
 	first->next = second->next;
-	if (second->next)
-		second->next->prev = first;
+	second->next->prev = first;
 	second->prev = first->prev;
 	first->prev = second;
 	second->next = first;
-	stack->top = second;
+	s->top = second;
+	s->bottom->next = second;
 }

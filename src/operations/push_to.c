@@ -6,7 +6,7 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:06:57 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/13 18:11:03 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/14 09:30:46 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,16 @@ void	push_to(t_stack *dest, t_stack *src)
 	if (src->size == 0)
 		return ;
 	node = src->top;
-	src->top = src->top->next;
-	if (src->size > 1)
-		src->top->prev = src->bottom;
-	src->bottom->next = src->top;
-	push_top(dest, node);
 	src->size--;
 	if (src->size == 0)
 		stack_init(src);
+	else
+	{
+		src->top = src->top->next;
+		src->top->prev = src->bottom;
+		src->bottom->next = src->top;
+	}
+	node->next = NULL;
+	node->prev = NULL;
+	push_top(dest, node);
 }

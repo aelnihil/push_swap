@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/14 07:40:41 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/14 07:59:46 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ int					stack_has(t_stack *s, int value);
 void				push_to(t_stack *dest, t_stack *src);
 void				rotate(t_stack *s);
 void				reverse_rotate(t_stack *s);
+void				swap(t_stack *s);
 size_t				calc_rots_top(t_stack *stack, t_node *node);
 size_t				calc_rots_bottom(t_stack *stack, t_node *node);
 
