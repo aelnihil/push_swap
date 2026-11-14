@@ -6,7 +6,7 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 09:42:06 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/14 10:03:12 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/14 10:35:53 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,17 @@
 
 void	sort_3(t_stack *s)
 {
-	if (s->top->value > s->bottom->value)
+	int	top;
+	int	mid;
+	int bot;
+
+	top = s->top->value;
+	mid = s->top->next->value;
+	bot = s->bottom->value;
+	if (top > mid && top > bot)
 		rotate(s);
-	if (s->top->value > s->top->next->value)
+	else if (mid > top && mid > bot)
+		reverse_rotate(s);
+	if (top > mid)
 		swap(s);
-	if (s->top->next->value > s->bottom->value)
-	{
-		swap(s);
-		rotate(s);
-	}
 }
