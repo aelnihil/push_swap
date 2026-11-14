@@ -6,14 +6,14 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/14 10:01:50 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/14 19:10:22 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "ft_printf.h"
+# include "libft.h"
 # include <limits.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -22,6 +22,7 @@ typedef struct s_node
 {
 	int				value;
 	int				cost;
+	int				index;
 	int				curr_index;
 	int				sorted_index;
 	struct s_node	*target;
@@ -50,6 +51,7 @@ typedef struct s_bench
 
 typedef struct s_stack
 {
+	int			index;
 	size_t			size;
 	t_node			*top;
 	t_node			*bottom;
@@ -58,7 +60,7 @@ typedef struct s_stack
 typedef struct s_disorder
 {
 	int	total_pairs;
-	int mistakes;
+	int	mistakes;
 	int	i;
 	int	j;
 } t_disorder;
