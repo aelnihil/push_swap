@@ -51,7 +51,6 @@ typedef struct s_bench
 
 typedef struct s_stack
 {
-	int			index;
 	size_t			size;
 	t_node			*top;
 	t_node			*bottom;
