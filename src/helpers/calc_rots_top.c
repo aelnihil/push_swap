@@ -16,5 +16,5 @@ size_t	calc_rots_top(t_stack *stack, t_node *node)
 {
 	if (node->index < ft_ceil(stack->size / 2))
 		return (node->index);
-	return (stack->size - stack->index);
+	return (stack->size - node->index);
 }
