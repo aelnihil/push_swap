@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/14 19:10:22 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/16 08:32:14 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ typedef struct s_node
 {
 	int				value;
 	int				cost;
-	int				index;
 	int				curr_index;
 	int				sorted_index;
 	struct s_node	*target;
@@ -51,7 +50,6 @@ typedef struct s_bench
 
 typedef struct s_stack
 {
-	int			index;
 	size_t			size;
 	t_node			*top;
 	t_node			*bottom;
@@ -101,5 +99,6 @@ size_t				calc_rots_bottom(t_stack *stack, t_node *node);
 int					ft_ceil(double n);
 
 void				sort_3(t_stack *s);
+void				selection_sort(t_stack *a, t_stack b);
 
 #endif

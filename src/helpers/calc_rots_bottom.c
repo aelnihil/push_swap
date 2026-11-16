@@ -6,7 +6,7 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:01:49 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/13 09:28:35 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/16 08:32:54 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 size_t	calc_rots_bottom(t_stack *stack, t_node *node)
 {
-	if (node->index > (int)(stack->size / 2))
-		return (node->index + 1);
-	return (stack->size - stack->index - 1);
+	if (node->curr_index > (int)(stack->size / 2))
+		return (node->curr_index + 1);
+	return (stack->size - node->curr_index - 1);
 }

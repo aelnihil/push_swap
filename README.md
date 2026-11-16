@@ -14,6 +14,18 @@ Try our **Push_swap Visualizer** online:
 
 We represent each operation in an ENUM to speed up comparisions.
 
+### Selection Sort
+
+- Select the min number and the second min number.
+- `min->next` == `second` ? min = second; find next second min; repeat :
+	- rotate till second is at the top;
+	- push to stack b;
+	- move min to the bottom; then push back to a;
+	- min = second; find next second min; repeat untill min == max;
+- finally: rotate untill the minimum is the new top
+
+### Turk Sort
+
 steps:
 - push the first two nodes to stack B
 - set min targets to all nodes in stack A pointing to stack B

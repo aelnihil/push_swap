@@ -1,6 +1,7 @@
 - [ ] Try to reimplement as much sorting algos as you can
-- [ ] Understand What disorder means
-- [ ] Understand how disorder could influenece algorithm selection
+- [x] Understand What disorder means
+- [x] Understand how disorder could influenece algorithm selection
 - [ ] Plan B: think of the stack as an array and create a swap() function that will generate the push\_swap commands for swapping
 - [x] find patterns that will simplify the output commands like in math (2 + 3 - 2 => 3): cancel redundant commands.
 - [ ] Learn How to calculate Complexity
+- [ ] Make rename combinedlib.a to libft.a
