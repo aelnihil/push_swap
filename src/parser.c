@@ -36,9 +36,13 @@ static int	push_value(t_stack *a, int value)
 	if (stack_has(a, value))
 		return (1);
 	node = new_node(value);
-	if (!node)
-		return (1);
-	push_bottom(a, node);
+    if (!node)
+        return (1);
+    if (a->top == NULL && a->bottom == NULL)
+        node->curr_index = 0;
+    else
+        node->curr_index = a->bottom->curr_index + 1;
+    push_bottom(a, node);
 	return (0);
 }
 
