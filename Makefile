@@ -7,7 +7,7 @@ HEADER_PATH = include
 LIBFT_HEADER = libft
 PRINTF_HEADER = libft/ft_printf/include
 
-LIBFT_ARCHIVE = libft/combinedlib.a
+LIBFT_ARCHIVE = libft/libft.a
 
 SRC_RAW = debugging.c \
 	main.c \
