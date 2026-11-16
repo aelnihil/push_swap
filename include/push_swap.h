@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/16 12:02:39 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/16 13:57:53 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,13 +84,16 @@ void				rotate(t_stack *s);
 void				reverse_rotate(t_stack *s);
 void				swap(t_stack *s);
 t_node				*find_min(t_stack *s);
+t_node	            *find_max(t_stack *s);
+void	            compute_bucket_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
 
 size_t				ft_ceil(double n);
-int					ft_sqrt(int nb);
+int					ft_sqrt(int n);
 
 void				sort_2(t_stack *s);
 void				sort_3(t_stack *s);
 void				selection_sort(t_stack *a, t_stack *b);
+void                bucket_sort(t_stack *a, t_stack *b);
 
 #endif
