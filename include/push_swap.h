@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/16 11:02:26 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/16 12:02:39 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ void				init_curr_index(t_stack *s);
 size_t				ft_ceil(double n);
 int					ft_sqrt(int nb);
 
+void				sort_2(t_stack *s);
 void				sort_3(t_stack *s);
 void				selection_sort(t_stack *a, t_stack *b);
 

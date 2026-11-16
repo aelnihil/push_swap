@@ -26,6 +26,7 @@ SRC_RAW = debugging.c \
 	helpers/find_min.c \
 	helpers/get_direction_top.c \
 	helpers/init_curr_index.c \
+	sorting/sort_2.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
 	helpers/calc_rots_bottom.c \

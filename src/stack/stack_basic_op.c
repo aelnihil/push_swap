@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 08:09:28 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 18:33:04 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/16 12:14:07 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ void	push_top(t_stack *s, t_node *node)
 		s->top = node;
 		s->bottom = node;
 	}
+	s->top->prev = node;
 	node->next = s->top;
 	node->prev = s->bottom;
 	s->bottom->next = node;
