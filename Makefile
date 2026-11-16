@@ -19,7 +19,6 @@ SRC_RAW = debugging.c \
 	operations/push_to.c \
 	utils/ft_puterr.c \
 	parser.c \
-	utils/ft_memcmp.c \
 	utils/parse_number.c \
 	utils/stack_info.c \
 	utils/ft_ceil.c \
