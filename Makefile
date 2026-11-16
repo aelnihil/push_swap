@@ -22,13 +22,17 @@ SRC_RAW = debugging.c \
 	utils/parse_number.c \
 	utils/stack_info.c \
 	utils/ft_ceil.c \
+	utils/ft_sqrt.c \
 	helpers/disorder.c \
 	helpers/find_min.c \
+	helpers/find_max.c \
 	helpers/get_direction_top.c \
 	helpers/init_curr_index.c \
+	helpers/bucket_rank.c \
 	sorting/sort_2.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
+	sorting/medium_sort.c \
 	helpers/calc_rots_bottom.c \
 	helpers/calc_rots_top.c
 
