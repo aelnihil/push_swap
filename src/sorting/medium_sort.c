@@ -12,53 +12,79 @@
 
 #include "push_swap.h"
 
-void    bucket_sort(t_stack *a, t_stack *b)
+static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size)
 {
-    size_t  chunk_size;
-    size_t  chunks;
-    size_t  rotations;
-    size_t  i;
-    t_node  *min;
+	size_t	limit;
+	size_t	pushed;
 
-    compute_bucket_rank(a);
-    chunk_size = ft_sqrt(a->size);
-    chunks = ft_ceil(a->size / chunk_size);
-    i = 0;
-    while (a->top)
-    {
-        init_curr_index(a);
-        i += chunk_size;
-        if (a->top->sorted_index < i)
-        {
-            push_to(b, a);
-            ft_printf("pb\n");
-        }
-        else
-        {
-            rotate(a);
-            ft_printf("sa\n");
-        }
+	limit = bucket_size;
+	pushed = 0;
+	while (a->top)
+	{
+		if (a->top->sorted_index < limit)
+		{
+			push_to(b, a);
+			ft_printf("pb\n");
+			pushed++;
+			if (b->size > 1
+				&& b->top->sorted_index < limit - bucket_size / 2)
+			{
+				rotate(b);
+				ft_printf("rb\n");
+			}
+			if (pushed == limit)
+				limit += bucket_size;
+		}
+		else
+		{
+			rotate(a);
+			ft_printf("ra\n");
+		}
+	}
+}
 
-    }
-    while (b->top)
-    {
-        init_curr_index(b);
-        min = find_max(b);
-        rotations = calc_rots_top(b, min);
-        while (rotations--)
-        {
-            if (get_direction_top(b, min) == rotate)
-            {
-                rotate(b);
-                ft_printf("sa\n");
-            }
-            else
-            {
-                reverse_rotate(b);
-                ft_printf("rra\n");
-            }
-        }
-        push_to(a, b);
-        ft_printf("pa\n");
-    }
+static void	bring_max_to_top(t_stack *b, t_node *max)
+{
+	size_t	rotations;
+	int		forward;
+
+	init_curr_index(b);
+	rotations = calc_rots_top(b, max);
+	forward = (get_direction_top(b, max) == rotate);
+	while (rotations--)
+	{
+		if (forward)
+		{
+			rotate(b);
+			ft_printf("rb\n");
+		}
+		else
+		{
+			reverse_rotate(b);
+			ft_printf("rrb\n");
+		}
+	}
+}
+
+void	bucket_sort(t_stack *a, t_stack *b)
+{
+	size_t	buckets;
+	size_t	bucket_size;
+	t_node	*max;
+
+	if (a->size < 2)
+		return ;
+	compute_bucket_rank(a);
+	buckets = ft_sqrt(a->size);
+	if (buckets == 0)
+		buckets = 1;
+	bucket_size = ft_ceil((double)a->size / (double)buckets);
+	push_buckets(a, b, bucket_size);
+	while (b->top)
+	{
+		max = find_max(b);
+		bring_max_to_top(b, max);
+		push_to(a, b);
+		ft_printf("pa\n");
+	}
 }
