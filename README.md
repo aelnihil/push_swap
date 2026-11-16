@@ -24,6 +24,11 @@ We represent each operation in an ENUM to speed up comparisions.
 	- min = second; find next second min; repeat untill min == max;
 - finally: rotate untill the minimum is the new top
 
+#### Other Algo
+- Select the min number and push it into the stack B
+- If stack A has 3 numbers, sort them with `sort_3`
+- Push all numbers from stack B to stack A
+
 ### Turk Sort
 
 steps:

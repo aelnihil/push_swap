@@ -23,7 +23,11 @@ SRC_RAW = debugging.c \
 	utils/stack_info.c \
 	utils/ft_ceil.c \
 	helpers/disorder.c \
+	helpers/find_min.c \
+	helpers/get_direction_top.c \
+	helpers/init_curr_index.c \
 	sorting/sort_3.c \
+	sorting/selection_sort.c \
 	helpers/calc_rots_bottom.c \
 	helpers/calc_rots_top.c
 

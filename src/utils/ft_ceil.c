@@ -6,15 +6,15 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 08:22:43 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/13 08:51:26 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/16 09:57:45 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_ceil(double n)
+size_t	ft_ceil(double n)
 {
-	if (n == (int)n)
+	if (n == (size_t)n)
 		return (n);
-	return ((int)n + (n > 0));
+	return ((size_t)n + (n > 0));
 }
