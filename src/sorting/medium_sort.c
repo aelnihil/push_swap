@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:45:25 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/16 13:58:15 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/17 08:41:15 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,6 @@ static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size)
 			push_to(b, a);
 			ft_printf("pb\n");
 			pushed++;
-			if (b->size > 1
-				&& b->top->sorted_index < limit - bucket_size / 2)
-			{
-				rotate(b);
-				ft_printf("rb\n");
-			}
 			if (pushed == limit)
 				limit += bucket_size;
 		}
