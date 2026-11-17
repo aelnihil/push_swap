@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-static void	*clear_and_exit(t_list **head, void (*del)(void*))
+static void	*clear_and_exit(t_list **head, void (*del)(void *))
 {
 	ft_lstclear(head, del);
 	return (NULL);

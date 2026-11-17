@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-static	int	is_charset(char c, char const *str)
+static int	is_charset(char c, char const *str)
 {
 	while (*str)
 	{

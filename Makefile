@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
+FLAGS = -Wall -Wextra -Werror -g
 
 HEADER_PATH = include
 LIBFT_HEADER = libft

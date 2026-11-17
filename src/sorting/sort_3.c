@@ -16,12 +16,13 @@ void	sort_3(t_stack *s)
 {
 	int	top;
 	int	mid;
-	int bot;
+	int	bot;
 
 	top = s->top->value;
 	mid = s->top->next->value;
 	bot = s->bottom->value;
-	if (top > mid && top > bot) {
+	if (top > mid && top > bot)
+	{
 		rotate(s);
 		ft_printf("ra\n");
 	}

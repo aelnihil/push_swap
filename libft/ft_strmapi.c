@@ -26,7 +26,7 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	if (!res)
 		return (NULL);
 	while (*s)
-		*tmp++ = f(i++,*s++);
+		*tmp++ = f(i++, *s++);
 	*tmp = *s;
 	return (res);
 }

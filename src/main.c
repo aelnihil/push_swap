@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 static void	init_state(t_bench *state)
 {
@@ -31,7 +32,6 @@ static void	init_state(t_bench *state)
 	state->rrr = 0;
 }
 
-void		debug_print_stacks(t_stack *, t_stack *);
 static void	init_once(t_bench *state, t_stack *a, t_stack *b)
 {
 	init_state(state);
@@ -45,11 +45,30 @@ static void	free_stacks(t_stack *a, t_stack *b)
 	stack_free(b);
 }
 
+static void call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b, double disorder)
+{
+    if (!ft_memcmp(state->strategie,"simple", 7))
+        selection_sort(a, b);
+    else if (!ft_memcmp(state->strategie,"medium", 7))
+            bucket_sort(a, b);
+    else if (!ft_memcmp(state->strategie,"complex", 8))
+            return ;
+    else {
+        if (disorder < 0.2)
+            selection_sort(a, b);
+        else if (disorder >= 0.2 && disorder < 0.5)
+            bucket_sort(a, b);
+        else 
+            return ;
+    }
+}
+
 int	main(int ac, char **av)
 {
 	t_stack	a;
 	t_stack	b;
 	t_bench	state;
+    double  disorder;
 
 	if (ac == 1)
 		return (0);
@@ -60,21 +79,8 @@ int	main(int ac, char **av)
 		ft_puterr("Error\n");
 		return (1);
 	}
-	// DEBUGGING START
-	debug_print_stacks(&a, &b);
-	push_to(&b, &a);
-	debug_print_stacks(&a, &b);
-	push_to(&a, &b);
-	debug_print_stacks(&a, &b);
-	push_to(&b, &a);
-	debug_print_stacks(&a, &b);
-	push_to(&b, &a);
-	debug_print_stacks(&a, &b);
-	push_to(&a, &b);
-	debug_print_stacks(&a, &b);
-	// DEBUGGING ENDS
-	stack_free(&a);
-	stack_free(&b);
-	ft_printf("%s\n", state.strategie);
+    disorder = compute_disorder(&a, a.size);
+    call_relevent_strategie(&state, &a, &b, disorder);
+    free_stacks(&a, &b);
 	return (0);
 }

@@ -57,11 +57,11 @@ typedef struct s_stack
 
 typedef struct s_disorder
 {
-	int	total_pairs;
-	int	mistakes;
-	int	i;
-	int	j;
-} t_disorder;
+	int				total_pairs;
+	int				mistakes;
+	int				i;
+	int				j;
+}					t_disorder;
 
 void				ft_puterr(const char *str);
 int					parse_input(int ac, char **av, t_bench *bench, t_stack *a);
@@ -74,7 +74,7 @@ void				push_bottom(t_stack *s, t_node *node);
 void				push_top(t_stack *s, t_node *node);
 int					stack_has(t_stack *s, int value);
 
-double				compute_disorder(int *a, int size);
+double				compute_disorder(t_stack *s, int size);
 size_t				calc_rots_top(t_stack *stack, t_node *node);
 size_t				calc_rots_bottom(t_stack *stack, t_node *node);
 void				*get_direction_top(t_stack *stack, t_node *node);
@@ -84,8 +84,8 @@ void				rotate(t_stack *s);
 void				reverse_rotate(t_stack *s);
 void				swap(t_stack *s);
 t_node				*find_min(t_stack *s);
-t_node	            *find_max(t_stack *s);
-void	            compute_bucket_rank(t_stack *s);
+t_node				*find_max(t_stack *s);
+void				compute_bucket_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
 
 size_t				ft_ceil(double n);
@@ -94,6 +94,6 @@ int					ft_sqrt(int n);
 void				sort_2(t_stack *s);
 void				sort_3(t_stack *s);
 void				selection_sort(t_stack *a, t_stack *b);
-void                bucket_sort(t_stack *a, t_stack *b);
+void				bucket_sort(t_stack *a, t_stack *b);
 
 #endif
