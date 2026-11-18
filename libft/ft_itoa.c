@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-static	int	ft_numlen(long n)
+static int	ft_numlen(long n)
 {
 	int	l;
 

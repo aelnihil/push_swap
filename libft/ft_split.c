@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-static	int	count_words(char const *s, char c)
+static int	count_words(char const *s, char c)
 {
 	int	count;
 
@@ -29,7 +29,7 @@ static	int	count_words(char const *s, char c)
 	return (count);
 }
 
-static	int	count_chars(char const *s, char c)
+static int	count_chars(char const *s, char c)
 {
 	int	count;
 
@@ -42,14 +42,14 @@ static	int	count_chars(char const *s, char c)
 	return (count);
 }
 
-static	void	word_copy(char *dst, const char **src, char c)
+static void	word_copy(char *dst, const char **src, char c)
 {
 	while (**src && **src != c)
 		*dst++ = *(*src)++;
 	*dst++ = '\0';
 }
 
-static	void	*free_array(char **arr, int i)
+static void	*free_array(char **arr, int i)
 {
 	while (i--)
 		free(arr[i]);
