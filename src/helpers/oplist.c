@@ -6,7 +6,7 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:53:30 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/18 08:46:16 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/18 09:03:58 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,45 @@ void	record_op(t_oplist *oplist, enum e_op operation)
 	}
 	oplist->ops[oplist->size++] = operation;
 }
+
+size_t	count_ops(t_oplist *oplist)
+{
+	size_t	total;
+
+	total = 0;
+	while (oplist)
+	{
+		total += oplist->size;
+		oplist = oplist->next;
+	}
+	return (total);
+}
+
+void	print_ops(t_oplist *oplist)
+{
+	unsigned int	i;
+	char			*map[OP_SIZE];
+
+	map[OP_PA] = "pa";
+	map[OP_PB] = "pb";
+	map[OP_RA] = "ra";
+	map[OP_RB] = "rb";
+	map[OP_RR] = "rr";
+	map[OP_RRA] = "rra";
+	map[OP_RRB] = "rrb";
+	map[OP_RRR] = "rrr";
+	map[OP_SA] = "sa";
+	map[OP_SB] = "sb";
+	map[OP_SS] = "ss";
+	while (oplist)
+	{
+		i = 0;
+		while (i < oplist->size)
+			ft_printf("%s\n", map[oplist->ops[i++]]);
+		oplist = oplist->next;
+	}
+}
+
 
 void	free_oplist(t_oplist *oplist)
 {

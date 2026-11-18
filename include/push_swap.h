@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/18 08:59:45 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/18 09:05:02 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,6 +123,8 @@ void                bucket_sort(t_stack *a, t_stack *b);
 
 t_oplist			*new_oplist(void);
 void				record_op(t_oplist *oplist, enum e_op operation);
+size_t				count_ops(t_oplist *oplist);
+void				print_ops(t_oplist *oplist);
 void				free_oplist(t_oplist *oplist);
 
 #endif
