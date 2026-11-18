@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 10:55:57 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 18:45:00 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/18 09:22:42 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,22 +45,22 @@ static void	free_stacks(t_stack *a, t_stack *b)
 	stack_free(b);
 }
 
-static void call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b, double disorder)
+static void call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b, double disorder, t_oplist *oplist)
 {
-    if (!ft_memcmp(state->strategie,"simple", 7))
-        selection_sort(a, b);
-    else if (!ft_memcmp(state->strategie,"medium", 7))
-            bucket_sort(a, b);
-    else if (!ft_memcmp(state->strategie,"complex", 8))
-            return ;
-    else {
-        if (disorder < 0.2)
-            selection_sort(a, b);
-        else if (disorder >= 0.2 && disorder < 0.5)
-            bucket_sort(a, b);
-        else 
-            return ;
-    }
+	if (!ft_memcmp(state->strategie,"simple", 7))
+		selection_sort(a, b, oplist);
+	else if (!ft_memcmp(state->strategie,"medium", 7))
+		bucket_sort(a, b, oplist);
+	else if (!ft_memcmp(state->strategie,"complex", 8))
+		return ;
+	else {
+		if (disorder < 0.2)
+			selection_sort(a, b, oplist);
+		else if (disorder >= 0.2 && disorder < 0.5)
+			bucket_sort(a, b, oplist);
+		else 
+			return ;
+	}
 }
 
 int	main(int ac, char **av)
@@ -69,6 +69,7 @@ int	main(int ac, char **av)
 	t_stack	b;
 	t_bench	state;
     double  disorder;
+	t_oplist	*oplist;
 
 	if (ac == 1)
 		return (0);
@@ -79,8 +80,11 @@ int	main(int ac, char **av)
 		ft_puterr("Error\n");
 		return (1);
 	}
+	oplist = new_oplist();
     disorder = compute_disorder(&a, a.size);
-    call_relevent_strategie(&state, &a, &b, disorder);
+    call_relevent_strategie(&state, &a, &b, disorder, oplist);
+	print_ops(oplist);
+	free_oplist(oplist);
     free_stacks(&a, &b);
 	return (0);
 }

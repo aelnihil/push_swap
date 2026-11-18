@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/18 09:09:33 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/18 09:19:33 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,7 @@ int					ft_sqrt(int n);
 void				sort_2(t_stack *s, t_oplist *oplist);
 void				sort_3(t_stack *s, t_oplist *oplist);
 void				selection_sort(t_stack *a, t_stack *b, t_oplist *oplist);
-void                bucket_sort(t_stack *a, t_stack *b);
+void                bucket_sort(t_stack *a, t_stack *b, t_oplist *oplist);
 
 t_oplist			*new_oplist(void);
 void				record_op(t_oplist *oplist, enum e_op operation);

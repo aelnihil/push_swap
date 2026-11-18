@@ -35,9 +35,8 @@ SRC_RAW = debugging.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
 	helpers/calc_rots_bottom.c \
-	helpers/calc_rots_top.c
-	# sorting/selection_sort_2.c \
-	sorting/medium_sort.c \
+	helpers/calc_rots_top.c \
+	sorting/medium_sort.c
 
 SRC = $(addprefix src/, $(SRC_RAW))
 OBJ = $(SRC:.c=.o)

@@ -6,13 +6,13 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:45:25 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/17 08:41:15 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/18 09:18:59 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size)
+static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size, t_oplist *oplist)
 {
 	size_t	limit;
 	size_t	pushed;
@@ -23,44 +23,29 @@ static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size)
 	{
 		if (a->top->sorted_index < limit)
 		{
-			push_to(b, a);
-			ft_printf("pb\n");
+			push_to(b, a, 'b', oplist);
 			pushed++;
 			if (pushed == limit)
 				limit += bucket_size;
 		}
 		else
-		{
-			rotate(a);
-			ft_printf("ra\n");
-		}
+			rotate(a, 'a', oplist);
 	}
 }
 
-static void	bring_max_to_top(t_stack *b, t_node *max)
+static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
 {
 	size_t	rotations;
-	int		forward;
+	void	(*r)(t_stack*,char,t_oplist*);
 
 	init_curr_index(b);
 	rotations = calc_rots_top(b, max);
-	forward = (get_direction_top(b, max) == rotate);
+	r = get_direction_top(b, max);
 	while (rotations--)
-	{
-		if (forward)
-		{
-			rotate(b);
-			ft_printf("rb\n");
-		}
-		else
-		{
-			reverse_rotate(b);
-			ft_printf("rrb\n");
-		}
-	}
+		r(b, 'b', oplist);
 }
 
-void	bucket_sort(t_stack *a, t_stack *b)
+void	bucket_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
 	size_t	buckets;
 	size_t	bucket_size;
@@ -73,12 +58,11 @@ void	bucket_sort(t_stack *a, t_stack *b)
 	if (buckets == 0)
 		buckets = 1;
 	bucket_size = ft_ceil((double)a->size / (double)buckets);
-	push_buckets(a, b, bucket_size);
+	push_buckets(a, b, bucket_size, oplist);
 	while (b->top)
 	{
 		max = find_max(b);
-		bring_max_to_top(b, max);
-		push_to(a, b);
-		ft_printf("pa\n");
+		bring_max_to_top(b, max, oplist);
+		push_to(a, b, 'a', oplist);
 	}
 }
