@@ -6,17 +6,17 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 09:52:05 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/16 10:46:06 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/18 08:55:12 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	selection_sort(t_stack *a, t_stack *b)
+void	selection_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
-	t_node	*min;
-	unsigned int		rotations;
-	void	(*r)(t_stack*);
+	t_node			*min;
+	unsigned int	rotations;
+	void			(*r)(t_stack*, char, t_oplist*);
 
 	while (a->size > 3)
 	{
@@ -26,17 +26,12 @@ void	selection_sort(t_stack *a, t_stack *b)
 		r = get_direction_top(a, min);
 		while (rotations)
 		{
-			r(a);
+			r(a, 'a', oplist);
 			rotations--;
-			ft_printf("%s\n", r == rotate ? "ra" : "rra");
 		}
-		push_to(b, a);
-		ft_printf("pb\n");
+		push_to(b, a, 'b', oplist);
 	}
-	sort_3(a);
+	sort_3(a, oplist);
 	while (b->size)
-	{
-		push_to(a, b);
-		ft_printf("pa\n");
-	}
+		push_to(a, b, 'a', oplist);
 }

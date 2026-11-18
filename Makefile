@@ -27,14 +27,17 @@ SRC_RAW = debugging.c \
 	helpers/find_min.c \
 	helpers/find_max.c \
 	helpers/get_direction_top.c \
+	helpers/get_direction_bottom.c \
 	helpers/init_curr_index.c \
 	helpers/bucket_rank.c \
+	helpers/oplist.c \
 	sorting/sort_2.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
-	sorting/medium_sort.c \
 	helpers/calc_rots_bottom.c \
 	helpers/calc_rots_top.c
+	# sorting/selection_sort_2.c \
+	sorting/medium_sort.c \
 
 SRC = $(addprefix src/, $(SRC_RAW))
 OBJ = $(SRC:.c=.o)

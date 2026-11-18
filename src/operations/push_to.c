@@ -6,13 +6,13 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:06:57 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/14 10:12:59 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/17 17:23:46 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	push_to(t_stack *dest, t_stack *src)
+void	push_to(t_stack *dest, t_stack *src, char a_b, t_oplist *oplist)
 {
 	t_node	*node;
 
@@ -31,4 +31,8 @@ void	push_to(t_stack *dest, t_stack *src)
 	node->next = node;
 	node->prev = node;
 	push_top(dest, node);
+	if (a_b == 'a')
+		record_op(oplist, OP_PA);
+	else
+		record_op(oplist, OP_PB);
 }

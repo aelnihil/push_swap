@@ -93,7 +93,7 @@ calculate_rotations_up(stack, node):
 ```
 get_node_up_rotation(stack, node):
 	index = get_node_index(stack, node)
-	if index > ceil(stack->size / 2): &rotate # <- function
+	if index < ceil(stack->size / 2): &rotate # <- function
 	else: &reverse_rotate
 ```
 ```

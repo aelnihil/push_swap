@@ -6,14 +6,14 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:57:35 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/16 12:02:08 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/17 17:21:30 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_2(t_stack *s)
+void	sort_2(t_stack *s, t_oplist *oplist)
 {
 	if (s->top->value > s->top->next->value)
-		swap(s);
+		swap(s, 'a', oplist);
 }

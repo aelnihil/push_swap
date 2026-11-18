@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/16 13:57:53 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/18 08:59:45 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,30 @@
 # include <limits.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+# define OP_LIST_SIZE 1024
+
+enum e_op {
+	OP_PA,
+	OP_PB,
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_SIZE
+};
+
+typedef struct s_oplist
+{
+	enum e_op ops[OP_LIST_SIZE];
+	unsigned int	size;
+	struct s_oplist *next;
+} t_oplist;
 
 typedef struct s_node
 {
@@ -78,11 +102,12 @@ double				compute_disorder(int *a, int size);
 size_t				calc_rots_top(t_stack *stack, t_node *node);
 size_t				calc_rots_bottom(t_stack *stack, t_node *node);
 void				*get_direction_top(t_stack *stack, t_node *node);
+void				*get_direction_bottom(t_stack *stack, t_node *node);
 
-void				push_to(t_stack *dest, t_stack *src);
-void				rotate(t_stack *s);
-void				reverse_rotate(t_stack *s);
-void				swap(t_stack *s);
+void				push_to(t_stack *dest, t_stack *src, char a_b, t_oplist *oplist);
+void				rotate(t_stack *s, char a_b, t_oplist *oplist);
+void				reverse_rotate(t_stack *s, char a_b, t_oplist *oplist);
+void				swap(t_stack *s, char a_b, t_oplist *oplist);
 t_node				*find_min(t_stack *s);
 t_node	            *find_max(t_stack *s);
 void	            compute_bucket_rank(t_stack *s);
@@ -91,9 +116,13 @@ void				init_curr_index(t_stack *s);
 size_t				ft_ceil(double n);
 int					ft_sqrt(int n);
 
-void				sort_2(t_stack *s);
-void				sort_3(t_stack *s);
-void				selection_sort(t_stack *a, t_stack *b);
+void				sort_2(t_stack *s, t_oplist *oplist);
+void				sort_3(t_stack *s, t_oplist *oplist);
+void				selection_sort(t_stack *a, t_stack *b, t_oplist *oplist);
 void                bucket_sort(t_stack *a, t_stack *b);
+
+t_oplist			*new_oplist(void);
+void				record_op(t_oplist *oplist, enum e_op operation);
+void				free_oplist(t_oplist *oplist);
 
 #endif
