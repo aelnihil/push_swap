@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 10:55:57 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/18 09:22:42 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/18 09:22:42 by ael-hamr          ###   ########.fr      */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,14 +50,14 @@ static void call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b, doub
 	if (!ft_memcmp(state->strategie,"simple", 7))
 		selection_sort(a, b, oplist);
 	else if (!ft_memcmp(state->strategie,"medium", 7))
-		bucket_sort(a, b, oplist);
+		rank_based_chunk_sort(a, b, oplist);
 	else if (!ft_memcmp(state->strategie,"complex", 8))
 		return ;
 	else {
 		if (disorder < 0.2)
 			selection_sort(a, b, oplist);
 		else if (disorder >= 0.2 && disorder < 0.5)
-			bucket_sort(a, b, oplist);
+			rank_based_chunk_sort(a, b, oplist);
 		else 
 			return ;
 	}
