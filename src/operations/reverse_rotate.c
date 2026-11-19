@@ -19,7 +19,7 @@ void	reverse_rotate(t_stack *s, char a_b, t_oplist *oplist)
 	s->top = s->bottom;
 	s->bottom = s->bottom->prev;
 	if (a_b == 'a')
-		record_op(oplist, OP_RRA);
+		record_op(oplist, OP_RRA, s->bench);
 	else
-		record_op(oplist, OP_RRB);
+		record_op(oplist, OP_RRB, s->bench);
 }

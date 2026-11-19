@@ -50,7 +50,6 @@ int			ft_printf(const char *fmt, ...);
 t_status	print_char(t_data *data, char c);
 t_status	ft_putstr(t_data *data, const char *s);
 t_status	parse_format(t_data *data);
-size_t		ft_strlen(const char *s);
 t_status	handle_basic_specifiers(t_data *data);
 t_status	handle_address_specifiers(t_data *data);
 t_status	print_string(t_data *data);

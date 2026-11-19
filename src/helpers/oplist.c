@@ -6,7 +6,7 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:53:30 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/18 09:03:58 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/18 09:03:58 by ael-hamr          ###   ########.fr      */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,23 @@ t_oplist	*new_oplist()
 	return (oplist);
 }
 
-void	record_op(t_oplist *oplist, enum e_op operation)
+void    record_op(t_oplist *oplist, enum e_op operation, t_bench *bench)
 {
 	enum e_op	last_op;
+	int		o_offset[OP_SIZE];
+
+    o_offset[OP_PA] = 32;
+	o_offset[OP_PB] = 40;
+	o_offset[OP_RA] = 48;
+	o_offset[OP_RB] = 56;
+	o_offset[OP_RR] = 64;
+	o_offset[OP_RRA] = 72;
+	o_offset[OP_RRB] = 80;
+	o_offset[OP_RRR] = 88;
+	o_offset[OP_SA] = 96;
+	o_offset[OP_SB] = 104;
+	o_offset[OP_SS] = 112;
+
 	// TODO: Error Handeling
 	while (oplist->next)
 		oplist = oplist->next;
@@ -33,32 +47,31 @@ void	record_op(t_oplist *oplist, enum e_op operation)
 		last_op = oplist->ops[oplist->size - 1];
 		if ((last_op == OP_SA && operation == OP_SA) || (last_op == OP_SB && operation == OP_SB))
 		{
-			ft_printf("SAVE\n");
 			oplist->size--;
 			return ;
 		}
 		if ((last_op == OP_PA && operation == OP_PB) || (last_op == OP_PB && operation == OP_PA))
 		{
-			ft_printf("SAVE\n");
 			oplist->size--;
 			return ;
 		}
 		if ((last_op == OP_RA && operation == OP_RB) || (last_op == OP_RB && operation == OP_RA))
 		{
-			ft_printf("SAVE\n");
 			oplist->ops[oplist->size - 1] = OP_RR;
+            (*(int *)((char *)bench + o_offset[OP_RR]))++;
 			return ;
 		}
 		if ((last_op == OP_RRA && operation == OP_RRB) || (last_op == OP_RRB && operation == OP_RRA))
 		{
-			ft_printf("SAVE\n");
 			oplist->ops[oplist->size - 1] = OP_RRR;
+            (*(int *)((char *)bench + o_offset[OP_RRR]))++;
 			return ;
 		}
 		if ((last_op == OP_SA && operation == OP_SB) || (last_op == OP_SB && operation == OP_SA))
 		{
 			ft_printf("SAVE\n");
 			oplist->ops[oplist->size - 1] = OP_SS;
+            (*(int *)((char *)bench + o_offset[OP_SS]))++;
 			return ;
 		}
 	}
@@ -68,6 +81,7 @@ void	record_op(t_oplist *oplist, enum e_op operation)
 		oplist = oplist->next;
 	}
 	oplist->ops[oplist->size++] = operation;
+    (*(int *)((char *)bench + o_offset[operation]))++;
 }
 
 size_t	count_ops(t_oplist *oplist)
@@ -103,7 +117,9 @@ void	print_ops(t_oplist *oplist)
 	{
 		i = 0;
 		while (i < oplist->size)
+        {
 			ft_printf("%s\n", map[oplist->ops[i++]]);
+        }
 		oplist = oplist->next;
 	}
 }

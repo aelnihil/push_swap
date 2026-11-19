@@ -23,7 +23,7 @@ t_status	print_char(t_data *data, char c)
 	return (STATUS_OK);
 }
 
-size_t	ft_strlen(const char *s)
+static size_t	ft_strlen(const char *s)
 {
 	size_t	i;
 

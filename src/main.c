@@ -35,8 +35,8 @@ static void	init_state(t_bench *state)
 static void	init_once(t_bench *state, t_stack *a, t_stack *b)
 {
 	init_state(state);
-	stack_init(a);
-	stack_init(b);
+	stack_init(a, state);
+	stack_init(b, state);
 }
 
 static void	free_stacks(t_stack *a, t_stack *b)
@@ -47,19 +47,25 @@ static void	free_stacks(t_stack *a, t_stack *b)
 
 static void call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b, double disorder, t_oplist *oplist)
 {
-	if (!ft_memcmp(state->strategie,"simple", 7))
+	if (!ft_memcmp(state->strategie,"Simple", 6))
 		selection_sort(a, b, oplist);
-	else if (!ft_memcmp(state->strategie,"medium", 7))
+	else if (!ft_memcmp(state->strategie,"Medium", 6))
 		rank_based_chunk_sort(a, b, oplist);
-	else if (!ft_memcmp(state->strategie,"complex", 8))
+	else if (!ft_memcmp(state->strategie,"Complex", 7))
 		return ;
 	else {
 		if (disorder < 0.2)
+        {
 			selection_sort(a, b, oplist);
+            state->strategie = "adaptive / O(nˆ2)\n";
+        }
 		else if (disorder >= 0.2 && disorder < 0.5)
+        {
 			rank_based_chunk_sort(a, b, oplist);
-		else 
-			return ;
+            state->strategie = "adaptive / O(n√n)\n";
+        }
+		else
+            state->strategie = "adaptive / O(n log n)\n";
 	}
 }
 
@@ -84,6 +90,10 @@ int	main(int ac, char **av)
     disorder = compute_disorder(&a, a.size);
     call_relevent_strategie(&state, &a, &b, disorder, oplist);
 	print_ops(oplist);
+    if (state.bench)
+    {
+        display_bench(&state, disorder, oplist);
+    }
 	free_oplist(oplist);
     free_stacks(&a, &b);
 	return (0);

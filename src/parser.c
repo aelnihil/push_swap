@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 11:05:42 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/13 09:31:20 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/13 09:31:20 by ael-hamr          ###   ########.fr      */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 static int	parse_flag(char *arg, t_bench *bench)
 {
 	if (!ft_memcmp(arg, "--simple", 9))
-		bench->strategie = "simple";
+		bench->strategie = "Simple / O(nˆ2)\n";
 	else if (!ft_memcmp(arg, "--medium", 9))
-		bench->strategie = "medium";
+		bench->strategie = "Medium / O(n√n)\n";
 	else if (!ft_memcmp(arg, "--complex", 10))
-		bench->strategie = "complex";
+		bench->strategie = "Complex / O(n log n)\n";
 	else if (!ft_memcmp(arg, "--adaptive", 11))
-		bench->strategie = "adaptive";
+		bench->strategie = "adaptive\n";
 	else if (!ft_memcmp(arg, "--bench", 8))
 		bench->bench = 1;
 	else

@@ -31,6 +31,7 @@ SRC_RAW = debugging.c \
 	helpers/init_curr_index.c \
 	helpers/bucket_rank.c \
 	helpers/oplist.c \
+	helpers/display_bench.c \
 	sorting/sort_2.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
