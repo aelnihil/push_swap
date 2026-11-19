@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:45:25 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/18 09:18:59 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/19 08:46:29 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size, t_oplist *o
 
 	limit = bucket_size;
 	pushed = 0;
-	while (a->top)
+	while (a->size > 3)
 	{
 		if (a->top->sorted_index < limit)
 		{
@@ -31,6 +31,7 @@ static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size, t_oplist *o
 		else
 			rotate(a, 'a', oplist);
 	}
+	sort_3(a, oplist);
 }
 
 static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
@@ -45,7 +46,7 @@ static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
 		r(b, 'b', oplist);
 }
 
-void	bucket_sort(t_stack *a, t_stack *b, t_oplist *oplist)
+void	rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
 	size_t	buckets;
 	size_t	bucket_size;
