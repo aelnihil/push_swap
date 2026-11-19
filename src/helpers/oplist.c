@@ -27,18 +27,17 @@ void    record_op(t_oplist *oplist, enum e_op operation, t_bench *bench)
 	enum e_op	last_op;
 	int		o_offset[OP_SIZE];
 
-    o_offset[OP_PA] = 32;
-	o_offset[OP_PB] = 40;
-	o_offset[OP_RA] = 48;
-	o_offset[OP_RB] = 56;
-	o_offset[OP_RR] = 64;
-	o_offset[OP_RRA] = 72;
-	o_offset[OP_RRB] = 80;
-	o_offset[OP_RRR] = 88;
-	o_offset[OP_SA] = 96;
-	o_offset[OP_SB] = 104;
-	o_offset[OP_SS] = 112;
-
+    o_offset[OP_PA]  = 56;
+    o_offset[OP_PB]  = 64;
+    o_offset[OP_RA]  = 72;
+    o_offset[OP_RB]  = 80;
+    o_offset[OP_RR]  = 88;
+    o_offset[OP_RRA] = 96;
+    o_offset[OP_RRB] = 104;
+    o_offset[OP_RRR] = 112;
+    o_offset[OP_SA]  = 32;
+    o_offset[OP_SB]  = 40;
+    o_offset[OP_SS]  = 48;
 	// TODO: Error Handeling
 	while (oplist->next)
 		oplist = oplist->next;
@@ -69,7 +68,6 @@ void    record_op(t_oplist *oplist, enum e_op operation, t_bench *bench)
 		}
 		if ((last_op == OP_SA && operation == OP_SB) || (last_op == OP_SB && operation == OP_SA))
 		{
-			ft_printf("SAVE\n");
 			oplist->ops[oplist->size - 1] = OP_SS;
             (*(int *)((char *)bench + o_offset[OP_SS]))++;
 			return ;
