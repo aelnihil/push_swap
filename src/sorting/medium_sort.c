@@ -54,7 +54,7 @@ void	rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 
 	if (a->size < 2)
 		return ;
-	compute_bucket_rank(a);
+	compute_rank(a);
 	buckets = ft_sqrt(a->size);
 	if (buckets == 0)
 		buckets = 1;

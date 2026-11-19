@@ -29,7 +29,7 @@ SRC_RAW = debugging.c \
 	helpers/get_direction_top.c \
 	helpers/get_direction_bottom.c \
 	helpers/init_curr_index.c \
-	helpers/bucket_rank.c \
+	helpers/calc_rank.c \
 	helpers/oplist.c \
 	helpers/display_bench.c \
 	sorting/sort_2.c \

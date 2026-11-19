@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bucket_rank.c                                      :+:      :+:    :+:   */
+/*   calc_rank.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 12:17:59 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/16 12:21:48 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/19 21:27:57 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	compute_bucket_rank(t_stack *s)
+void	compute_rank(t_stack *s)
 {
 	t_node	*curr;
 	t_node	*compare;

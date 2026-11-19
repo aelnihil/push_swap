@@ -112,7 +112,7 @@ void				reverse_rotate(t_stack *s, char a_b, t_oplist *oplist);
 void				swap(t_stack *s, char a_b, t_oplist *oplist);
 t_node				*find_min(t_stack *s);
 t_node				*find_max(t_stack *s);
-void				compute_bucket_rank(t_stack *s);
+void				compute_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
 
 size_t				ft_ceil(double n);
