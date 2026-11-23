@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/18 09:19:33 by ael-hamr          ###   ########.fr      */
+/*   Updated: 2026/11/23 09:25:29 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,6 +121,7 @@ int					ft_sqrt(int n);
 void				sort_2(t_stack *s, t_oplist *oplist);
 void				sort_3(t_stack *s, t_oplist *oplist);
 void				selection_sort(t_stack *a, t_stack *b, t_oplist *oplist);
+void                radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist);
 void                rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist);
 
 t_oplist			*new_oplist(void);

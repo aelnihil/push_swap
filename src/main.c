@@ -52,7 +52,7 @@ static void call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b, doub
 	else if (!ft_memcmp(state->strategie,"Medium", 6))
 		rank_based_chunk_sort(a, b, oplist);
 	else if (!ft_memcmp(state->strategie,"Complex", 7))
-		return ;
+            radix_bin_sort(a, b, oplist);
 	else {
 		if (disorder < 0.2)
         {
@@ -65,7 +65,10 @@ static void call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b, doub
             state->strategie = "adaptive / O(n√n)\n";
         }
 		else
+        {
+            radix_bin_sort(a, b, oplist);
             state->strategie = "adaptive / O(n log n)\n";
+        }
 	}
 }
 
