@@ -91,6 +91,7 @@ int	main(int ac, char **av)
 	}
 	oplist = new_oplist();
     disorder = compute_disorder(&a, a.size);
+	compute_rank(&a);
     call_relevent_strategie(&state, &a, &b, disorder, oplist);
 	print_ops(oplist);
     if (state.bench)

@@ -51,7 +51,6 @@ void    radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist)
     int i;
     size_t  j;
 
-    compute_rank(a);
     counter = bits_counter(get_max_rank(a)->sorted_index);
     j = a->size;
     i = 0;
