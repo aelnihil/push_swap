@@ -19,7 +19,7 @@ static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size, t_oplist *o
 
 	limit = bucket_size;
 	pushed = 0;
-	while (a->size > 3)
+	while (a->size)
 	{
 		if (a->top->sorted_index < limit)
 		{
@@ -31,7 +31,6 @@ static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size, t_oplist *o
 		else
 			rotate(a, 'a', oplist);
 	}
-	sort_3(a, oplist);
 }
 
 static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
