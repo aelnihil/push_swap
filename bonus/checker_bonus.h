@@ -54,5 +54,10 @@ t_node	        *new_node(int value);
 const char	    *skip_spaces(const char *s);
 int	            parse_token(const char **s, int *out);
 void	        push_bottom(t_stack *s, t_node *node);
+void	        push_top(t_stack *s, t_node *node);
+void	        ck_swap(t_stack *s);
+void	        ck_rotate(t_stack *s);
+void	        ck_reverse_rotate(t_stack *s);
+void	        ck_push(t_stack *dest, t_stack *src);
 
 #endif

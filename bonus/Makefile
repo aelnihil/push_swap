@@ -12,7 +12,7 @@ SRC = checker_main_bonus.c \
 	checker_parse_bonus.c \
 	checker_number_bonus.c \
 	checker_read_bonus.c \
-	checker_exec_bonus.c \
+	checker_read_utils_bonus.c \
 	checker_ops_bonus.c \
 	checker_stack_bonus.c \
 	checker_utils_bonus.c
