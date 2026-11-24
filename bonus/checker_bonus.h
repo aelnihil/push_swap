@@ -6,7 +6,7 @@
 /*   By: ael-hamr <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 09:03:31 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/24 09:50:18 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/24 10:25:12 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,12 @@ typedef struct s_stack
 typedef struct s_line
 {
 	char			content[BUFFER_SIZE + 1];
-	struct s_list	*next;
+	struct s_line	*next;
 }	t_line;
 
 unsigned int	ft_find_eol(char *str);
-t_list			*ft_lstnew_back(t_list **lst);
-void			ft_free_list(t_list **head);
+t_line			*ft_lstnew_back(t_line **lst);
+void			ft_free_list(t_line **head);
 char			*get_next_line(int fd);
 int	            parse_args(int ac, char **av, t_stack *a);
 void	        stack_init(t_stack *s);
