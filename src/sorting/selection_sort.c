@@ -6,7 +6,7 @@
 /*   By: idouiri <idouiri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 09:52:05 by idouiri           #+#    #+#             */
-/*   Updated: 2026/11/18 09:07:45 by idouiri          ###   ########.fr       */
+/*   Updated: 2026/11/24 09:26:56 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,8 @@ void	selection_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 		min = find_min(a);
 		rotations = calc_rots_top(a, min);
 		r = get_direction_top(a, min);
-		while (rotations)
-		{
+		while (rotations--)
 			r(a, 'a', oplist);
-			rotations--;
-		}
 		push_to(b, a, 'b', oplist);
 	}
 	sort_3(a, oplist);
