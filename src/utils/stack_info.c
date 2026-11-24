@@ -25,7 +25,7 @@ int	stack_has(t_stack *s, int value)
 			return (1);
 		cur = cur->next;
 		if (cur == s->top)
-			break;
+			break ;
 	}
 	return (0);
 }

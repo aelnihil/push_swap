@@ -16,7 +16,7 @@ void	selection_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
 	t_node			*min;
 	unsigned int	rotations;
-	void			(*r)(t_stack*, char, t_oplist*);
+	void			(*r)(t_stack *, char, t_oplist *);
 
 	while (a->size > 3)
 	{

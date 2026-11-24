@@ -12,12 +12,12 @@
 
 #include "push_swap.h"
 
-int ft_sqrt(int n)
+int	ft_sqrt(int n)
 {
-    int i = 0;
+	int	i;
 
-    while (i * i <= n)
-        i++;
-
-    return i - 1;
+	i = 0;
+	while (i * i <= n)
+		i++;
+	return (i - 1);
 }

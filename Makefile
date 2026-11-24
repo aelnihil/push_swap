@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-FLAGS = -Wall -Wextra -Werror -g
+FLAGS = 
 
 HEADER_PATH = include
 LIBFT_HEADER = libft
@@ -32,6 +32,7 @@ SRC_RAW = debugging.c \
 	helpers/calc_rank.c \
 	helpers/oplist.c \
 	helpers/display_bench.c \
+	helpers/is_sorted.c \
 	sorting/sort_2.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
@@ -57,11 +58,17 @@ $(NAME): $(LIBFT_ARCHIVE) $(OBJ)
 clean:
 	rm -f $(OBJ)
 	$(MAKE) -C libft clean
+	$(MAKE) -C bonus clean
 
 fclean: clean
 	rm -f $(NAME)
 	$(MAKE) -C libft fclean
+	$(MAKE) -C bonus fclean
+
 
 re: fclean all
 
-.PHONY: clean
+bonus : $(LIBFT_ARCHIVE)
+	$(MAKE) -C bonus
+
+.PHONY: clean bonus

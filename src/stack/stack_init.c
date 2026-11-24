@@ -16,7 +16,7 @@ void	stack_init(t_stack *s, t_bench *bench)
 {
 	s->size = 0;
 	s->top = NULL;
-    s->bench = bench;
+	s->bench = bench;
 	s->bottom = NULL;
 }
 
