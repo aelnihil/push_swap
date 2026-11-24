@@ -93,6 +93,8 @@ int	main(int ac, char **av)
 		ft_puterr("Error\n");
 		return (1);
 	}
+    if (is_sorted(&a))
+        return (0);
 	oplist = new_oplist();
 	disorder = compute_disorder(&a, a.size);
 	compute_rank(&a);
