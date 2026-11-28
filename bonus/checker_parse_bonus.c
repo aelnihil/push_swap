@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "checker_bonus.h"
 
 static int	push_value(t_stack *a, int value)
@@ -23,7 +22,7 @@ static int	push_value(t_stack *a, int value)
 	if (!node)
 		return (1);
 	push_bottom(a, node);
-    return (0);
+	return (0);
 }
 
 static int	fill_from_arg(const char *s, t_stack *a)

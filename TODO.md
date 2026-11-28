@@ -7,6 +7,7 @@
 - [x] Make rename combinedlib.a to libft.a
 
 ## Refactoring
+- [ ] On adaptive select simple sort on small inputs
 - [ ] Use int instead of size_t
 - [ ] Use to_sorted_array to find max or min for better performance
 - [x] Include Stack Name for readable code

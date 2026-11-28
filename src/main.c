@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 static void	init_state(t_bench *state)
 {
@@ -50,7 +49,7 @@ static void	call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b,
 {
 	if (is_sorted(a))
 		return ;
-	if (!ft_memcmp(state->strategie, "Simple", 6))
+	else if (!ft_memcmp(state->strategie, "Simple", 6))
 		selection_sort(a, b, oplist);
 	else if (!ft_memcmp(state->strategie, "Medium", 6))
 		rank_based_chunk_sort(a, b, oplist);

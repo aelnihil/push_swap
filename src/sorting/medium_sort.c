@@ -12,17 +12,14 @@
 
 #include "push_swap.h"
 
-static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size,
-		t_oplist *oplist)
+static void	push_chunk(t_stack *a, t_stack *b, size_t range, t_oplist *oplist)
 {
-	size_t	limit;
 	size_t	pushed;
 
-	limit = bucket_size;
 	pushed = 0;
 	while (a->size)
 	{
-		if (a->top->sorted_index < limit)
+		if (a->top->sorted_index <= pushed + range)
 		{
 			push_to(b, a, oplist);
 			pushed++;
@@ -50,17 +47,14 @@ static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
 
 void	rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
-	size_t	buckets;
-	size_t	bucket_size;
+	size_t	range;
 	t_node	*max;
 
 	if (a->size < 2)
 		return ;
-	buckets = ft_sqrt(a->size);
-	if (buckets == 0)
-		buckets = 1;
-	bucket_size = ft_ceil((double)a->size / (double)buckets);
-	push_buckets(a, b, bucket_size, oplist);
+	compute_rank(a);
+	range = ft_ceil((double)a->size / (double)ft_sqrt(a->size));
+	push_chunk(a, b, range, oplist);
 	while (b->top)
 	{
 		max = find_max(b);

@@ -180,6 +180,8 @@ void	record_op(t_oplist *oplist, enum e_op operation)
 	if (oplist->size == OP_LIST_SIZE)
 	{
 		oplist->next = new_oplist();
+		if (!oplist->next)
+			return ;
 		oplist->next->prev = oplist;
 		oplist = oplist->next;
 	}
