@@ -15,18 +15,20 @@
 static void	push_chunk(t_stack *a, t_stack *b, size_t range, t_oplist *oplist)
 {
 	size_t	pushed;
+	size_t	limit;
 
 	pushed = 0;
+	limit = range;
 	while (a->size)
 	{
 		if (a->top->sorted_index <= pushed + range)
 		{
 			push_to(b, a, oplist);
 			pushed++;
-			if (b->size > 1 && b->top->sorted_index < limit - (bucket_size / 2))
+			if (b->size > 1 && b->top->sorted_index < limit - (range / 2))
 				rotate(b, oplist);
 			if (pushed == limit)
-				limit += bucket_size;
+				limit += range;
 		}
 		else
 			rotate(a, oplist);
