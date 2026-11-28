@@ -12,25 +12,6 @@
 
 #include "push_swap.h"
 
-static t_node	*get_max_rank(t_stack *s)
-{
-	t_node	*max;
-	t_node	*tmp;
-	size_t	i;
-
-	max = s->top;
-	tmp = s->top;
-	i = 0;
-	while (i < s->size)
-	{
-		if (tmp->sorted_index > max->sorted_index)
-			max = tmp;
-		i++;
-		tmp = tmp->next;
-	}
-	return (max);
-}
-
 static int	bits_counter(int n)
 {
 	int	bits;
@@ -50,7 +31,7 @@ void	radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 	int		i;
 	size_t	j;
 
-	counter = bits_counter(get_max_rank(a)->sorted_index);
+	counter = bits_counter(find_max(a)->sorted_index);
 	j = a->size;
 	i = 0;
 	while (i < counter)

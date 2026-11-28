@@ -7,6 +7,7 @@
 ## Resources
 - [https://en.wikipedia.org/wiki/Pancake\_sorting](https://en.wikipedia.org/wiki/Pancake_sorting): A problem that is very similar to push\_swap in terms of that your only goal is to find the minimum number of ops.
 - [https://medium.com/@ulysse.gks/push-swap-in-less-than-4200-operations-c292f034f6c0](https://medium.com/@ulysse.gks/push-swap-in-less-than-4200-operations-c292f034f6c0)
+- [YT: Quicksort: Partitioning an array](https://youtu.be/MZaf_9IZCrc): Good and simple visualization of Lomuto partitioning.
 
 Try our **Push_swap Visualizer** online:
 - [Launch Our Push\_swap Visualizer](https://push-swap-visualizer.netlify.app)
