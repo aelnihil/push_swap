@@ -33,5 +33,5 @@ void	swap(t_stack *s, char a_b, t_oplist *oplist)
 	if (a_b == 'a')
 		record_op(oplist, OP_SA, s->bench);
 	else
-		record_op(oplist, OP_SB,);
+		record_op(oplist, OP_SB,s->bench);
 }
