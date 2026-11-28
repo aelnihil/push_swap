@@ -48,9 +48,9 @@ static void	free_stacks(t_stack *a, t_stack *b)
 static void	call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b,
 		double disorder, t_oplist *oplist)
 {
-    if (is_sorted(a))
-        return ;
-    else if (!ft_memcmp(state->strategie, "Simple", 6))
+	if (is_sorted(a))
+		return ;
+	else if (!ft_memcmp(state->strategie, "Simple", 6))
 		selection_sort(a, b, oplist);
 	else if (!ft_memcmp(state->strategie, "Medium", 6))
 		rank_based_chunk_sort(a, b, oplist);
@@ -97,8 +97,8 @@ int	main(int ac, char **av)
 	disorder = compute_disorder(&a, a.size);
 	compute_rank(&a);
 	call_relevent_strategie(&state, &a, &b, disorder, oplist);
-    print_ops(oplist);
-    if (state.bench)
+	print_ops(oplist);
+	if (state.bench)
 	{
 		display_bench(&state, disorder, oplist);
 	}

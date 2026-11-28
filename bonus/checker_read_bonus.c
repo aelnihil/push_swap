@@ -113,8 +113,7 @@ char	*get_next_line(int fd)
 	static t_line	*head;
 	char			*content;
 
-	if (BUFFER_SIZE <= 0 || fd < 0
-		|| (!head && !ft_lstnew_back(&head)))
+	if (BUFFER_SIZE <= 0 || fd < 0 || (!head && !ft_lstnew_back(&head)))
 		return (NULL);
 	if (!ft_fill_list(fd, head))
 	{

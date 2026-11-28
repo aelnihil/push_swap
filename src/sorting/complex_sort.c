@@ -50,10 +50,10 @@ void	radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 	int		i;
 	size_t	j;
 
-    if (a->size < 6)
-    {
-        return (selection_sort(a, b, oplist));
-}
+	if (a->size < 6)
+	{
+		return (selection_sort(a, b, oplist));
+	}
 	counter = bits_counter(get_max_rank(a)->sorted_index);
 	j = a->size;
 	i = 0;

@@ -12,8 +12,7 @@
 
 #include "push_swap.h"
 
-static void	push_chunk(t_stack *a, t_stack *b, size_t range,
-	t_oplist *oplist)
+static void	push_chunk(t_stack *a, t_stack *b, size_t range, t_oplist *oplist)
 {
 	size_t	pushed;
 
@@ -35,7 +34,7 @@ static void	push_chunk(t_stack *a, t_stack *b, size_t range,
 static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
 {
 	size_t	rotations;
-	void	(*r)(t_stack*, char, t_oplist*);
+	void	(*r)(t_stack *, char, t_oplist *);
 
 	init_curr_index(b);
 	rotations = calc_rots_top(b, max);

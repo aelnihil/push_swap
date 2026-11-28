@@ -43,38 +43,38 @@ void	record_op(t_oplist *oplist, enum e_op operation, t_bench *bench)
 	if (oplist->size > 0)
 	{
 		last_op = oplist->ops[oplist->size - 1];
-		if ((last_op == OP_SA && operation == OP_SA)
-			|| (last_op == OP_SB && operation == OP_SB))
+		if ((last_op == OP_SA && operation == OP_SA) || (last_op == OP_SB
+				&& operation == OP_SB))
 		{
 			oplist->size--;
 			(*(int *)((char *)bench + o_offset[last_op]))--;
 			return ;
 		}
-		if ((last_op == OP_PA && operation == OP_PB)
-			|| (last_op == OP_PB && operation == OP_PA))
+		if ((last_op == OP_PA && operation == OP_PB) || (last_op == OP_PB
+				&& operation == OP_PA))
 		{
 			oplist->size--;
 			(*(int *)((char *)bench + o_offset[last_op]))--;
 			return ;
 		}
-		if ((last_op == OP_RA && operation == OP_RB)
-			|| (last_op == OP_RB && operation == OP_RA))
+		if ((last_op == OP_RA && operation == OP_RB) || (last_op == OP_RB
+				&& operation == OP_RA))
 		{
 			oplist->ops[oplist->size - 1] = OP_RR;
 			(*(int *)((char *)bench + o_offset[last_op]))--;
 			(*(int *)((char *)bench + o_offset[OP_RR]))++;
 			return ;
 		}
-		if ((last_op == OP_RRA && operation == OP_RRB)
-			|| (last_op == OP_RRB && operation == OP_RRA))
+		if ((last_op == OP_RRA && operation == OP_RRB) || (last_op == OP_RRB
+				&& operation == OP_RRA))
 		{
 			oplist->ops[oplist->size - 1] = OP_RRR;
 			(*(int *)((char *)bench + o_offset[last_op]))--;
 			(*(int *)((char *)bench + o_offset[OP_RRR]))++;
 			return ;
 		}
-		if ((last_op == OP_SA && operation == OP_SB)
-			|| (last_op == OP_SB && operation == OP_SA))
+		if ((last_op == OP_SA && operation == OP_SB) || (last_op == OP_SB
+				&& operation == OP_SA))
 		{
 			oplist->ops[oplist->size - 1] = OP_SS;
 			(*(int *)((char *)bench + o_offset[last_op]))--;
