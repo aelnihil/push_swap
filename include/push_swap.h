@@ -76,8 +76,8 @@ typedef struct s_bench
 
 typedef struct s_stack
 {
+	char			name;
 	size_t			size;
-	t_bench			*bench;
 	t_node			*top;
 	t_node			*bottom;
 }					t_stack;
@@ -94,7 +94,7 @@ void				ft_puterr(const char *str);
 int					parse_input(int ac, char **av, t_bench *bench, t_stack *a);
 int					parse_token(const char **s, int *out);
 const char			*skip_spaces(const char *s);
-void				stack_init(t_stack *s, t_bench *bench);
+void				stack_init(t_stack *s, char name);
 t_node				*new_node(int value);
 void				stack_free(t_stack *s);
 void				push_bottom(t_stack *s, t_node *node);
@@ -109,11 +109,10 @@ void				*get_direction_bottom(t_stack *stack, t_node *node);
 void				display_bench(t_bench *bench, double disorder,
 						t_oplist *ops);
 
-void				push_to(t_stack *dest, t_stack *src, char a_b,
-						t_oplist *oplist);
-void				rotate(t_stack *s, char a_b, t_oplist *oplist);
-void				reverse_rotate(t_stack *s, char a_b, t_oplist *oplist);
-void				swap(t_stack *s, char a_b, t_oplist *oplist);
+void				push_to(t_stack *dest, t_stack *src, t_oplist *oplist);
+void				rotate(t_stack *s, t_oplist *oplist);
+void				reverse_rotate(t_stack *s, t_oplist *oplist);
+void				swap(t_stack *s, t_oplist *oplist);
 t_node				*find_min(t_stack *s);
 t_node				*find_max(t_stack *s);
 void				compute_rank(t_stack *s);
@@ -132,8 +131,7 @@ void				rank_based_chunk_sort(t_stack *a, t_stack *b,
 						t_oplist *oplist);
 
 t_oplist			*new_oplist(void);
-void				record_op(t_oplist *oplist, enum e_op operation,
-						t_bench *bench);
+void				record_op(t_oplist *oplist, enum e_op operation);
 size_t				count_ops(t_oplist *oplist);
 void				print_ops(t_oplist *oplist);
 void				free_oplist(t_oplist *oplist);

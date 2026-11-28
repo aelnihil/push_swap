@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	push_to(t_stack *dest, t_stack *src, char a_b, t_oplist *oplist)
+void	push_to(t_stack *dest, t_stack *src, t_oplist *oplist)
 {
 	t_node	*node;
 
@@ -21,7 +21,7 @@ void	push_to(t_stack *dest, t_stack *src, char a_b, t_oplist *oplist)
 	node = src->top;
 	src->size--;
 	if (src->size == 0)
-		stack_init(src, src->bench);
+		stack_init(src, src->name);
 	else
 	{
 		src->top = src->top->next;
@@ -31,8 +31,8 @@ void	push_to(t_stack *dest, t_stack *src, char a_b, t_oplist *oplist)
 	node->next = node;
 	node->prev = node;
 	push_top(dest, node);
-	if (a_b == 'a')
-		record_op(oplist, OP_PA, dest->bench);
+	if (dest->name == 'a')
+		record_op(oplist, OP_PA);
 	else
-		record_op(oplist, OP_PB, dest->bench);
+		record_op(oplist, OP_PB);
 }

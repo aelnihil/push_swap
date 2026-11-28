@@ -59,12 +59,12 @@ void	radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 		while (j--)
 		{
 			if ((a->top->sorted_index >> i) & 1)
-				rotate(a, 'a', oplist);
+				rotate(a, oplist);
 			else
-				push_to(b, a, 'b', oplist);
+				push_to(b, a, oplist);
 		}
 		while (b->top)
-			push_to(a, b, 'a', oplist);
+			push_to(a, b, oplist);
 		i++;
 	}
 }

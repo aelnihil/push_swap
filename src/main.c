@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 10:55:57 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/23 18:35:32 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/25 10:16:13 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ static void	init_state(t_bench *state)
 static void	init_once(t_bench *state, t_stack *a, t_stack *b)
 {
 	init_state(state);
-	stack_init(a, state);
-	stack_init(b, state);
+	stack_init(a, 'a');
+	stack_init(b, 'b');
 }
 
 static void	free_stacks(t_stack *a, t_stack *b)
@@ -48,8 +48,8 @@ static void	free_stacks(t_stack *a, t_stack *b)
 static void	call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b,
 		double disorder, t_oplist *oplist)
 {
-    if (is_sorted(a))
-        return ;
+	if (is_sorted(a))
+		return ;
 	if (!ft_memcmp(state->strategie, "Simple", 6))
 		selection_sort(a, b, oplist);
 	else if (!ft_memcmp(state->strategie, "Medium", 6))
@@ -93,8 +93,6 @@ int	main(int ac, char **av)
 		ft_puterr("Error\n");
 		return (1);
 	}
-    if (is_sorted(&a))
-        return (0);
 	oplist = new_oplist();
 	disorder = compute_disorder(&a, a.size);
 	compute_rank(&a);

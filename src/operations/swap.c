@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	swap(t_stack *s, char a_b, t_oplist *oplist)
+void	swap(t_stack *s, t_oplist *oplist)
 {
 	t_node	*first;
 	t_node	*second;
@@ -20,7 +20,7 @@ void	swap(t_stack *s, char a_b, t_oplist *oplist)
 	if (s->size < 2)
 		return ;
 	else if (s->size == 2)
-		return (rotate(s, a_b, oplist));
+		return (rotate(s, oplist));
 	first = s->top;
 	second = first->next;
 	first->next = second->next;
@@ -30,8 +30,8 @@ void	swap(t_stack *s, char a_b, t_oplist *oplist)
 	second->next = first;
 	s->top = second;
 	s->bottom->next = second;
-	if (a_b == 'a')
-		record_op(oplist, OP_SA, s->bench);
+	if (s->name == 'a')
+		record_op(oplist, OP_SA);
 	else
-		record_op(oplist, OP_SB, s->bench);
+		record_op(oplist, OP_SB);
 }

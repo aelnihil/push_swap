@@ -12,11 +12,11 @@
 
 #include "push_swap.h"
 
-void	stack_init(t_stack *s, t_bench *bench)
+void	stack_init(t_stack *s, char name)
 {
+	s->name = name;
 	s->size = 0;
 	s->top = NULL;
-	s->bench = bench;
 	s->bottom = NULL;
 }
 
@@ -48,5 +48,5 @@ void	stack_free(t_stack *s)
 		cur = next;
 		i++;
 	}
-	stack_init(s, s->bench);
+	stack_init(s, s->name);
 }

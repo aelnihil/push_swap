@@ -42,20 +42,20 @@ void compute_bucket_rank_fallback(t_stack *s)
 
 void	compute_bucket_rank(t_stack *s)
 {
-  t_node  **arr;
-  size_t  i;
+	t_node  **arr;
+	size_t  i;
 
-  arr = to_sorted_array(s);
-  if (!arr)
-  {
-    compute_bucket_rank_fallback(s);
-    return ;
-  }
-  i = 0;
-  while (i < s->size)
-  {
-    arr[i]->sorted_index = i;
-    i++;
-  }
-  free(arr);
+	arr = to_sorted_array(s);
+	if (!arr)
+	{
+		compute_bucket_rank_fallback(s);
+		return ;
+	}
+	i = 0;
+	while (i < s->size)
+	{
+		arr[i]->sorted_index = i;
+		i++;
+	}
+	free(arr);
 }

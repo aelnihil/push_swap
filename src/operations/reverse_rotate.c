@@ -12,14 +12,14 @@
 
 #include "push_swap.h"
 
-void	reverse_rotate(t_stack *s, char a_b, t_oplist *oplist)
+void	reverse_rotate(t_stack *s, t_oplist *oplist)
 {
 	if (s->size < 2)
 		return ;
 	s->top = s->bottom;
 	s->bottom = s->bottom->prev;
-	if (a_b == 'a')
-		record_op(oplist, OP_RRA, s->bench);
+	if (s->name == 'a')
+		record_op(oplist, OP_RRA);
 	else
-		record_op(oplist, OP_RRB, s->bench);
+		record_op(oplist, OP_RRB);
 }

@@ -9,7 +9,7 @@
 ## Refactoring
 - [ ] Use int instead of size_t
 - [ ] Use to_sorted_array to find max or min for better performance
-- [ ] Include Stack Name for readable code
+- [x] Include Stack Name for readable code
 - [ ] Group Similar Functions into one file
 - [ ] Remove Debugging files, libraries and compiling flags
 - [ ] Add independent bench calculation function

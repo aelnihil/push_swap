@@ -22,9 +22,9 @@ void	sort_3(t_stack *s, t_oplist *oplist)
 	mid = s->top->next->value;
 	bot = s->bottom->value;
 	if (top > mid && top > bot)
-		rotate(s, 'a', oplist);
+		rotate(s, oplist);
 	else if (mid > top && mid > bot)
-		reverse_rotate(s, 'a', oplist);
+		reverse_rotate(s, oplist);
 	if (s->top->value > s->top->next->value)
-		swap(s, 'a', oplist);
+		swap(s, oplist);
 }

@@ -24,26 +24,28 @@ static void	push_buckets(t_stack *a, t_stack *b, size_t bucket_size,
 	{
 		if (a->top->sorted_index < limit)
 		{
-			push_to(b, a, 'b', oplist);
+			push_to(b, a, oplist);
 			pushed++;
+			if (b->size > 1 && b->top->sorted_index < limit - (bucket_size / 2))
+				rotate(b, oplist);
 			if (pushed == limit)
 				limit += bucket_size;
 		}
 		else
-			rotate(a, 'a', oplist);
+			rotate(a, oplist);
 	}
 }
 
 static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
 {
 	size_t	rotations;
-	void	(*r)(t_stack *, char, t_oplist *);
+	void	(*r)(t_stack *, t_oplist *);
 
 	init_curr_index(b);
 	rotations = calc_rots_top(b, max);
 	r = get_direction_top(b, max);
 	while (rotations--)
-		r(b, 'b', oplist);
+		r(b, oplist);
 }
 
 void	rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist)
@@ -63,6 +65,6 @@ void	rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 	{
 		max = find_max(b);
 		bring_max_to_top(b, max, oplist);
-		push_to(a, b, 'a', oplist);
+		push_to(a, b, oplist);
 	}
 }
