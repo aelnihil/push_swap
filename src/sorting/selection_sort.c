@@ -17,11 +17,17 @@ void	selection_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 	t_node			*min;
 	unsigned int	rotations;
 	void			(*r)(t_stack *, char, t_oplist *);
+	t_node			**sorted;
+	unsigned int	min_i;
 
+	min_i = 0;
+	sorted = to_sorted_array(a);
+	if (!sorted)
+		return ;
 	while (a->size > 3)
 	{
 		init_curr_index(a);
-		min = find_min(a);
+		min = sorted[min_i++];
 		rotations = calc_rots_top(a, min);
 		r = get_direction_top(a, min);
 		while (rotations--)
@@ -31,4 +37,5 @@ void	selection_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 	sort_3(a, oplist);
 	while (b->size)
 		push_to(a, b, 'a', oplist);
+	free(sorted);
 }

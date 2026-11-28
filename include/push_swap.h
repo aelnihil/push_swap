@@ -6,7 +6,7 @@
 /*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 19:17:44 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/23 18:34:06 by ael-hamr         ###   ########.fr       */
+/*   Updated: 2026/11/24 12:18:25 by idouiri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_oplist
 	enum e_op		ops[OP_LIST_SIZE];
 	unsigned int	size;
 	struct s_oplist	*next;
+	struct s_oplist	*prev;
 }					t_oplist;
 
 typedef struct s_node
@@ -118,6 +119,7 @@ t_node				*find_max(t_stack *s);
 void				compute_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
 int                 is_sorted(t_stack *s);
+t_node				**to_sorted_array(t_stack *s);
 
 size_t				ft_ceil(double n);
 int					ft_sqrt(int n);

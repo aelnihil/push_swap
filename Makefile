@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-FLAGS = 
+FLAGS = -Wall -Wextra -Werror -g -fsnitize=address
 
 HEADER_PATH = include
 LIBFT_HEADER = libft
@@ -33,6 +33,7 @@ SRC_RAW = debugging.c \
 	helpers/oplist.c \
 	helpers/display_bench.c \
 	helpers/is_sorted.c \
+	helpers/to_sorted_array.c \
 	sorting/sort_2.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
