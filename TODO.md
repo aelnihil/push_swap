@@ -9,7 +9,7 @@
 ## Refactoring
 - [ ] On adaptive select simple sort on small inputs
 - [ ] Use int instead of size_t
-- [ ] Use to_sorted_array to find max or min for better performance
+- [x] Use to_sorted_array to find max or min for better performance
 - [x] Include Stack Name for readable code
 - [ ] Group Similar Functions into one file
 - [ ] Remove Debugging files, libraries and compiling flags

@@ -9,8 +9,7 @@ PRINTF_HEADER = libft/ft_printf/include
 
 LIBFT_ARCHIVE = libft/libft.a
 
-SRC_RAW = debugging.c \
-	main.c \
+SRC_RAW = main.c \
 	stack/stack_init.c \
 	stack/stack_basic_op.c \
 	operations/swap.c \

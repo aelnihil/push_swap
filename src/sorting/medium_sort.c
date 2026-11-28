@@ -51,16 +51,23 @@ void	rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
 	size_t	range;
 	t_node	*max;
+	t_node	**sorted_b;
+	size_t	max_i;
 
 	if (a->size < 2)
 		return ;
 	compute_rank(a);
 	range = ft_ceil((double)a->size / (double)ft_sqrt(a->size));
 	push_chunk(a, b, range, oplist);
+	sorted_b = to_sorted_array(b);
+	if (!sorted_b)
+		fail(a, b);
+	max_i = b->size - 1;
 	while (b->top)
 	{
-		max = find_max(b);
+		max = sorted_b[max_i--];
 		bring_max_to_top(b, max, oplist);
 		push_to(a, b, oplist);
 	}
+	free(sorted_b);
 }

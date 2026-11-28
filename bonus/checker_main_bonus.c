@@ -12,12 +12,12 @@
 
 #include "checker_bonus.h"
 
-static int	fail(t_stack *a, t_stack *b)
+static void	fail(t_stack *a, t_stack *b)
 {
 	stack_free(a);
 	stack_free(b);
 	ft_puterr("Error\n");
-	return (1);
+	exit(1);
 }
 
 static char	*get_op(char *op)
@@ -74,10 +74,7 @@ static void	run_instructions(t_stack *a, t_stack *b)
 	{
 		op = get_op(line);
 		if (!op || *line == '\n')
-		{
 			fail(a, b);
-			exit(1);
-		}
 		execute_op(a, b, op);
 		free(line);
 	}
@@ -93,7 +90,7 @@ int	main(int ac, char **av)
 	stack_init(&a);
 	stack_init(&b);
 	if (parse_args(ac, av, &a))
-		return (fail(&a, &b));
+		fail(&a, &b);
 	run_instructions(&a, &b);
 	if (is_sorted(&a) && b.size == 0)
 		ft_printf("OK\n");

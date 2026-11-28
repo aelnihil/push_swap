@@ -18,7 +18,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-# define OP_LIST_SIZE 1024
+# define OP_LIST_SIZE 4096
 
 enum				e_op
 {
@@ -90,6 +90,7 @@ typedef struct s_disorder
 	int				j;
 }					t_disorder;
 
+void				fail(t_stack *a, t_stack *b);
 void				ft_puterr(const char *str);
 int					parse_input(int ac, char **av, t_bench *bench, t_stack *a);
 int					parse_token(const char **s, int *out);
@@ -123,7 +124,6 @@ t_node				**to_sorted_array(t_stack *s);
 size_t				ft_ceil(double n);
 int					ft_sqrt(int n);
 
-void				sort_2(t_stack *s, t_oplist *oplist);
 void				sort_3(t_stack *s, t_oplist *oplist);
 void				selection_sort(t_stack *a, t_stack *b, t_oplist *oplist);
 void				radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist);

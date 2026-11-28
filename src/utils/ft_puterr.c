@@ -12,6 +12,14 @@
 
 #include "push_swap.h"
 
+void	fail(t_stack *a, t_stack *b)
+{
+	stack_free(a);
+	stack_free(b);
+	ft_puterr("Error\n");
+	exit(1);
+}
+
 void	ft_puterr(const char *str)
 {
 	while (*str)
