@@ -50,7 +50,7 @@ static void	call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b,
 {
     if (is_sorted(a))
         return ;
-	if (!ft_memcmp(state->strategie, "Simple", 6))
+    else if (!ft_memcmp(state->strategie, "Simple", 6))
 		selection_sort(a, b, oplist);
 	else if (!ft_memcmp(state->strategie, "Medium", 6))
 		rank_based_chunk_sort(a, b, oplist);
@@ -93,14 +93,12 @@ int	main(int ac, char **av)
 		ft_puterr("Error\n");
 		return (1);
 	}
-    if (is_sorted(&a))
-        return (0);
 	oplist = new_oplist();
 	disorder = compute_disorder(&a, a.size);
 	compute_rank(&a);
 	call_relevent_strategie(&state, &a, &b, disorder, oplist);
-	print_ops(oplist);
-	if (state.bench)
+    print_ops(oplist);
+    if (state.bench)
 	{
 		display_bench(&state, disorder, oplist);
 	}
