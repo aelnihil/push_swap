@@ -31,6 +31,7 @@ SRC_RAW = main.c \
 	helpers/calc_rank.c \
 	helpers/oplist.c \
 	helpers/oplist_merge.c \
+	helpers/oplist_utils.c \
 	helpers/oplist_print.c \
 	helpers/display_bench.c \
 	helpers/is_sorted.c \

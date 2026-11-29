@@ -82,14 +82,6 @@ typedef struct s_stack
 	t_node			*bottom;
 }					t_stack;
 
-typedef struct s_disorder
-{
-	int				total_pairs;
-	int				mistakes;
-	int				i;
-	int				j;
-}					t_disorder;
-
 typedef struct s_ps
 {
 	t_stack		*a;

@@ -61,7 +61,7 @@ static void	call_relevent_strategie(t_ps *ps, double disorder)
 	else
 		adaptive_handler(ps, disorder);
 	print_ops(ps->oplist);
-	if (ps->bench->bench)
+	if (ps->bench->bench && ps->oplist->size)
 		display_bench(ps->bench, disorder, ps->oplist);
 	free_oplist(ps->oplist);
 }
