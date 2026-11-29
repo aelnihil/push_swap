@@ -14,14 +14,14 @@
 
 size_t	calc_rots_top(t_stack *stack, t_node *node)
 {
-	if (node->curr_index < ft_ceil(stack->size / 2))
+	if (node->curr_index <= (size_t)(stack->size / 2))
 		return (node->curr_index);
 	return (stack->size - node->curr_index);
 }
 
-void	*get_direction_top(t_stack *s, t_node *node)
+t_rot_fn	get_direction_top(t_stack *s, t_node *node)
 {
-	if (node->curr_index < ft_ceil(s->size / 2))
+	if (node->curr_index <= (size_t)(s->size / 2))
 		return (rotate);
 	return (reverse_rotate);
 }

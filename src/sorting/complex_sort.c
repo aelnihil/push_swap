@@ -25,14 +25,13 @@ static int	bits_counter(int n)
 	return (bits);
 }
 
-void	radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist)
+void	complex_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
 	int		counter;
 	int		i;
 	size_t	j;
 
 	counter = bits_counter(find_max(a)->sorted_index);
-	j = a->size;
 	i = 0;
 	while (i < counter)
 	{

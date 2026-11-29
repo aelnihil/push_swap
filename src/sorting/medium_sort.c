@@ -24,11 +24,9 @@ static void	push_chunk(t_stack *a, t_stack *b, size_t range, t_oplist *oplist)
 		if (a->top->sorted_index <= pushed + range)
 		{
 			push_to(b, a, oplist);
-			pushed++;
-			if (b->size > 1 && b->top->sorted_index < limit - (range / 2))
+			if (b->size > 1 && b->top->sorted_index <= pushed)// limit - (range / 2))
 				rotate(b, oplist);
-			if (pushed == limit)
-				limit += range;
+			pushed++;
 		}
 		else
 			rotate(a, oplist);
@@ -37,8 +35,8 @@ static void	push_chunk(t_stack *a, t_stack *b, size_t range, t_oplist *oplist)
 
 static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
 {
-	size_t	rotations;
-	void	(*r)(t_stack *, t_oplist *);
+	size_t		rotations;
+	t_rot_fn	r;
 
 	init_curr_index(b);
 	rotations = calc_rots_top(b, max);
@@ -47,7 +45,7 @@ static void	bring_max_to_top(t_stack *b, t_node *max, t_oplist *oplist)
 		r(b, oplist);
 }
 
-void	rank_based_chunk_sort(t_stack *a, t_stack *b, t_oplist *oplist)
+void	medium_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
 	size_t	range;
 	t_node	*max;

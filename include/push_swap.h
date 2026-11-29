@@ -90,6 +90,8 @@ typedef struct s_ps
 	t_bench			*bench;
 }					t_ps;
 
+typedef void (*t_rot_fn)(t_stack*, t_oplist*);
+
 void				fail(t_stack *a, t_stack *b);
 void				ft_puterr(const char *str);
 int					parse_input(int ac, char **av, t_bench *bench, t_stack *a);
@@ -104,7 +106,7 @@ int					stack_has(t_stack *s, int value);
 
 double				compute_disorder(t_stack *s, int size);
 size_t				calc_rots_top(t_stack *stack, t_node *node);
-void				*get_direction_top(t_stack *stack, t_node *node);
+t_rot_fn			get_direction_top(t_stack *stack, t_node *node);
 void				display_bench(t_bench *bench, double disorder,
 						t_oplist *ops);
 
@@ -124,9 +126,9 @@ void				merge_ops(t_oplist *oplist);
 t_oplist			*op_pop_n(t_oplist *tail, unsigned int n);
 
 void				sort_3(t_stack *s, t_oplist *oplist);
-void				selection_sort(t_stack *a, t_stack *b, t_oplist *oplist);
-void				radix_bin_sort(t_stack *a, t_stack *b, t_oplist *oplist);
-void				rank_based_chunk_sort(t_stack *a, t_stack *b,
+void				simple_sort(t_stack *a, t_stack *b, t_oplist *oplist);
+void				complex_sort(t_stack *a, t_stack *b, t_oplist *oplist);
+void				medium_sort(t_stack *a, t_stack *b,
 						t_oplist *oplist);
 
 t_oplist			*new_oplist(void);

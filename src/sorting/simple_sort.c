@@ -16,7 +16,7 @@ void	simple_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
 	t_node			*min;
 	unsigned int	rotations;
-	void			(*r)(t_stack *, t_oplist *);
+	t_rot_fn		r;
 	t_node			**sorted;
 	unsigned int	min_i;
 

@@ -50,14 +50,14 @@ static void	free_stacks(t_stack *a, t_stack *b)
 static void	call_relevent_strategie(t_ps *ps, double disorder)
 {
 	ps->oplist = new_oplist();
-	if (disorder == 1 || !ps->oplist)
+	if (disorder == 0 || !ps->oplist)
 		return (free_oplist(ps->oplist));
 	else if (!ft_memcmp(ps->bench->strategie, "Simple", 6))
-		selection_sort(ps->a, ps->b, ps->oplist);
+		simple_sort(ps->a, ps->b, ps->oplist);
 	else if (!ft_memcmp(ps->bench->strategie, "Medium", 6))
-		rank_based_chunk_sort(ps->a, ps->b, ps->oplist);
+		medium_sort(ps->a, ps->b, ps->oplist);
 	else if (!ft_memcmp(ps->bench->strategie, "Complex", 7))
-		radix_bin_sort(ps->a, ps->b, ps->oplist);
+		complex_sort(ps->a, ps->b, ps->oplist);
 	else
 		adaptive_handler(ps, disorder);
 	print_ops(ps->oplist);
