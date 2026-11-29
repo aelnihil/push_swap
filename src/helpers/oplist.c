@@ -81,6 +81,8 @@ void	free_oplist(t_oplist *oplist)
 {
 	t_oplist	*next;
 
+	if (!oplist)
+		return ;
 	while (oplist->next)
 	{
 		next = oplist->next;

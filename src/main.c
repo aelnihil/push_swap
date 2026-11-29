@@ -31,11 +31,14 @@ static void	init_state(t_bench *state)
 	state->rrr = 0;
 }
 
-static void	init_once(t_bench *state, t_stack *a, t_stack *b)
+static void	init_once(t_ps *ps, t_stack *a, t_stack *b, t_bench *bench)
 {
-	init_state(state);
-	stack_init(a, 'a');
-	stack_init(b, 'b');
+	ps->bench = bench;
+	ps->a = a;
+	ps->b = b;
+	init_state(ps->bench);
+	stack_init(ps->a, 'a');
+	stack_init(ps->b, 'b');
 }
 
 static void	free_stacks(t_stack *a, t_stack *b)
@@ -44,42 +47,41 @@ static void	free_stacks(t_stack *a, t_stack *b)
 	stack_free(b);
 }
 
-static void	call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b,
-		double disorder, t_oplist *oplist)
+static void	call_relevent_strategie(t_ps *ps, double disorder)
 {
-	if (is_sorted(a))
-		return ;
-	else if (!ft_memcmp(state->strategie, "Simple", 6))
-		selection_sort(a, b, oplist);
-	else if (!ft_memcmp(state->strategie, "Medium", 6))
-		rank_based_chunk_sort(a, b, oplist);
-	else if (!ft_memcmp(state->strategie, "Complex", 7))
-		radix_bin_sort(a, b, oplist);
+	ps->oplist = new_oplist();
+	if (disorder == 1 || !ps->oplist)
+		return (free_oplist(ps->oplist));
+	else if (!ft_memcmp(ps->bench->strategie, "Simple", 6))
+		selection_sort(ps->a, ps->b, ps->oplist);
+	else if (!ft_memcmp(ps->bench->strategie, "Medium", 6))
+		rank_based_chunk_sort(ps->a, ps->b, ps->oplist);
+	else if (!ft_memcmp(ps->bench->strategie, "Complex", 7))
+		radix_bin_sort(ps->a, ps->b, ps->oplist);
 	else
-		adaptive_handler(state, a, b, disorder, oplist);
+		adaptive_handler(ps, disorder);
+	print_ops(ps->oplist);
+	if (ps->bench->bench)
+		display_bench(ps->bench, disorder, ps->oplist);
+	free_oplist(ps->oplist);
 }
 
 int	main(int ac, char **av)
 {
+	t_ps		ps;
+	double		disorder;
 	t_stack		a;
 	t_stack		b;
-	t_bench		state;
-	double		disorder;
-	t_oplist	*oplist;
+	t_bench		bench;
 
 	if (ac == 1)
 		return (0);
-	init_once(&state, &a, &b);
-	if (parse_input(ac, av, &state, &a))
-		fail(&a, &b);
-	oplist = new_oplist();
-	disorder = compute_disorder(&a, a.size);
-	compute_rank(&a);
-	call_relevent_strategie(&state, &a, &b, disorder, oplist);
-	print_ops(oplist);
-	if (state.bench)
-		display_bench(&state, disorder, oplist);
-	free_oplist(oplist);
-	free_stacks(&a, &b);
+	init_once(&ps, &a, &b, &bench);
+	if (parse_input(ac, av, ps.bench, ps.a))
+		fail(ps.a, ps.b);
+	disorder = compute_disorder(ps.a, ps.a->size);
+	compute_rank(ps.a);
+	call_relevent_strategie(&ps, disorder);
+	free_stacks(ps.a, ps.b);
 	return (0);
 }

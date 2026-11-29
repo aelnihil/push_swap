@@ -90,6 +90,14 @@ typedef struct s_disorder
 	int				j;
 }					t_disorder;
 
+typedef struct s_ps
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_oplist	*oplist;
+	t_bench		*bench;
+}				t_ps;
+
 void				fail(t_stack *a, t_stack *b);
 void				ft_puterr(const char *str);
 int					parse_input(int ac, char **av, t_bench *bench, t_stack *a);
@@ -120,8 +128,7 @@ void				compute_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
 int					is_sorted(t_stack *s);
 t_node				**to_sorted_array(t_stack *s);
-void				adaptive_handler(t_bench *state, t_stack *a, t_stack *b,
-						double disorder, t_oplist *oplist);
+void				adaptive_handler(t_ps *ps, double disorder);
 size_t				ft_ceil(double n);
 int					ft_sqrt(int n);
 void				print_ops(t_oplist *oplist);
