@@ -120,7 +120,8 @@ void				compute_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
 int                 is_sorted(t_stack *s);
 t_node				**to_sorted_array(t_stack *s);
-
+void adaptive_handler(t_bench *state, t_stack *a, t_stack *b,
+		double disorder, t_oplist *oplist);
 size_t				ft_ceil(double n);
 int					ft_sqrt(int n);
 

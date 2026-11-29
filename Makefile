@@ -33,6 +33,7 @@ SRC_RAW = main.c \
 	helpers/display_bench.c \
 	helpers/is_sorted.c \
 	helpers/to_sorted_array.c \
+	helpers/adaptive.c \
 	sorting/sort_3.c \
 	sorting/selection_sort.c \
 	sorting/medium_sort.c \
