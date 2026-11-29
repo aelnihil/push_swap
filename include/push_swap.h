@@ -90,7 +90,7 @@ typedef struct s_ps
 	t_bench			*bench;
 }					t_ps;
 
-typedef void (*t_rot_fn)(t_stack*, t_oplist*);
+typedef void	(*t_rot_fn)(t_stack*, t_oplist*);
 
 void				fail(t_stack *a, t_stack *b);
 void				ft_puterr(const char *str);
