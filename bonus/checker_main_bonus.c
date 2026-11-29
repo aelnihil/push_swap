@@ -12,7 +12,7 @@
 
 #include "checker_bonus.h"
 
-static void	fail(t_stack *a, t_stack *b)
+void	fail(t_stack *a, t_stack *b)
 {
 	stack_free(a);
 	stack_free(b);
@@ -38,12 +38,12 @@ static void	run_instructions(t_stack *a, t_stack *b)
 	line = get_next_line(0);
 	while (line)
 	{
-		line = get_next_line(0);
 		op = get_op(line);
 		if (!op || *line == '\n')
 			fail(a, b);
 		execute_op(a, b, op);
 		free(line);
+		line = get_next_line(0);
 	}
 }
 
