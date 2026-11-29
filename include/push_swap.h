@@ -82,21 +82,13 @@ typedef struct s_stack
 	t_node			*bottom;
 }					t_stack;
 
-typedef struct s_disorder
-{
-	int				total_pairs;
-	int				mistakes;
-	int				i;
-	int				j;
-}					t_disorder;
-
 typedef struct s_ps
 {
-	t_stack		*a;
-	t_stack		*b;
-	t_oplist	*oplist;
-	t_bench		*bench;
-}				t_ps;
+	t_stack			*a;
+	t_stack			*b;
+	t_oplist		*oplist;
+	t_bench			*bench;
+}					t_ps;
 
 void				fail(t_stack *a, t_stack *b);
 void				ft_puterr(const char *str);
@@ -143,5 +135,9 @@ size_t				count_ops(t_oplist *oplist);
 void				print_ops(t_oplist *oplist);
 void				set_bench(t_oplist *oplist, t_bench *bench);
 void				free_oplist(t_oplist *oplist);
-
+int					replace_pop(t_oplist *oplist, enum e_op *slot,
+						enum e_op val);
+enum e_op			*op_ref_back(t_oplist *tail, unsigned int n);
+int					is_cancelling(enum e_op a, enum e_op b);
+int					merge_once(t_oplist *oplist);
 #endif
