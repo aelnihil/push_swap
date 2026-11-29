@@ -50,7 +50,7 @@ static void	free_stacks(t_stack *a, t_stack *b)
 static void	call_relevent_strategie(t_ps *ps, double disorder)
 {
 	ps->oplist = new_oplist();
-	if (disorder == 1 || !ps->oplist)
+	if (disorder == 0 || !ps->oplist)
 		return (free_oplist(ps->oplist));
 	else if (!ft_memcmp(ps->bench->strategie, "Simple", 6))
 		selection_sort(ps->a, ps->b, ps->oplist);
