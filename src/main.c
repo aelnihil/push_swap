@@ -98,9 +98,7 @@ int	main(int ac, char **av)
 	call_relevent_strategie(&state, &a, &b, disorder, oplist);
 	print_ops(oplist);
 	if (state.bench)
-	{
 		display_bench(&state, disorder, oplist);
-	}
 	free_oplist(oplist);
 	free_stacks(&a, &b);
 	return (0);
