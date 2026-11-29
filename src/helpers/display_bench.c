@@ -12,6 +12,35 @@
 
 #include "push_swap.h"
 
+void	set_bench(t_oplist *oplist, t_bench *bench)
+{
+	int				o_offset[OP_SIZE];
+	unsigned int	i;
+	enum e_op		op;
+
+	o_offset[OP_PA] = 56;
+	o_offset[OP_PB] = 64;
+	o_offset[OP_RA] = 72;
+	o_offset[OP_RB] = 80;
+	o_offset[OP_RR] = 88;
+	o_offset[OP_RRA] = 96;
+	o_offset[OP_RRB] = 104;
+	o_offset[OP_RRR] = 112;
+	o_offset[OP_SA] = 32;
+	o_offset[OP_SB] = 40;
+	o_offset[OP_SS] = 48;
+	while (oplist)
+	{
+		i = 0;
+		while (i < oplist->size)
+		{
+			op = oplist->ops[i++];
+			(*(int *)((char *)bench + o_offset[op]))++;
+		}
+		oplist = oplist->next;
+	}
+}
+
 static char	*append(char *dst, char *src, int free_src)
 {
 	char	*res;
@@ -50,6 +79,7 @@ void	display_bench(t_bench *bench, double disorder, t_oplist *ops)
 {
 	char	*str;
 
+	set_bench(ops, bench);
 	str = ft_strjoin("", "[bench] disorder: ");
 	str = add_disorder(str, disorder);
 	str = append(str, "[bench] strategy: ", 0);

@@ -135,6 +135,7 @@ t_oplist			*new_oplist(void);
 void				record_op(t_oplist *oplist, enum e_op operation);
 size_t				count_ops(t_oplist *oplist);
 void				print_ops(t_oplist *oplist);
+void				set_bench(t_oplist *oplist, t_bench *bench);
 void				free_oplist(t_oplist *oplist);
 
 #endif
