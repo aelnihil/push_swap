@@ -112,9 +112,7 @@ int					stack_has(t_stack *s, int value);
 
 double				compute_disorder(t_stack *s, int size);
 size_t				calc_rots_top(t_stack *stack, t_node *node);
-size_t				calc_rots_bottom(t_stack *stack, t_node *node);
 void				*get_direction_top(t_stack *stack, t_node *node);
-void				*get_direction_bottom(t_stack *stack, t_node *node);
 void				display_bench(t_bench *bench, double disorder,
 						t_oplist *ops);
 
@@ -122,11 +120,9 @@ void				push_to(t_stack *dest, t_stack *src, t_oplist *oplist);
 void				rotate(t_stack *s, t_oplist *oplist);
 void				reverse_rotate(t_stack *s, t_oplist *oplist);
 void				swap(t_stack *s, t_oplist *oplist);
-t_node				*find_min(t_stack *s);
 t_node				*find_max(t_stack *s);
 void				compute_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
-int					is_sorted(t_stack *s);
 t_node				**to_sorted_array(t_stack *s);
 void				adaptive_handler(t_ps *ps, double disorder);
 size_t				ft_ceil(double n);
