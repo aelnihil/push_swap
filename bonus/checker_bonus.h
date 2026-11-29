@@ -1,12 +1,12 @@
-/* *************************************************************************  */
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-hamr <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ael-hamr <ael-hamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 09:03:31 by ael-hamr          #+#    #+#             */
-/*   Updated: 2026/11/24 10:25:12 by idouiri          ###   ########.fr       */
+/*   Created: 2026/11/24 09:53:41 by ael-hamr          #+#    #+#             */
+/*   Updated: 2026/11/29 10:55:25 by ael-hamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,6 @@ void				ck_swap(t_stack *s);
 void				ck_rotate(t_stack *s);
 void				ck_reverse_rotate(t_stack *s);
 void				ck_push(t_stack *dest, t_stack *src);
+void				execute_op(t_stack *a, t_stack *b, char *op);
 
 #endif

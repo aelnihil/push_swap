@@ -118,12 +118,15 @@ t_node				*find_min(t_stack *s);
 t_node				*find_max(t_stack *s);
 void				compute_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
-int                 is_sorted(t_stack *s);
+int					is_sorted(t_stack *s);
 t_node				**to_sorted_array(t_stack *s);
-void adaptive_handler(t_bench *state, t_stack *a, t_stack *b,
-		double disorder, t_oplist *oplist);
+void				adaptive_handler(t_bench *state, t_stack *a, t_stack *b,
+						double disorder, t_oplist *oplist);
 size_t				ft_ceil(double n);
 int					ft_sqrt(int n);
+void				print_ops(t_oplist *oplist);
+void				merge_ops(t_oplist *oplist);
+t_oplist			*op_pop_n(t_oplist *tail, unsigned int n);
 
 void				sort_3(t_stack *s, t_oplist *oplist);
 void				selection_sort(t_stack *a, t_stack *b, t_oplist *oplist);

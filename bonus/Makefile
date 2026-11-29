@@ -15,6 +15,7 @@ SRC = checker_main_bonus.c \
 	checker_read_utils_bonus.c \
 	checker_ops_bonus.c \
 	checker_stack_bonus.c \
+	checker_exec_bonus.c \
 	checker_utils_bonus.c
 
 OBJ = $(SRC:.c=.o)
@@ -38,4 +39,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: clean
+.PHONY: all clean fclean re

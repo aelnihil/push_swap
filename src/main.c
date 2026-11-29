@@ -56,7 +56,7 @@ static void	call_relevent_strategie(t_bench *state, t_stack *a, t_stack *b,
 	else if (!ft_memcmp(state->strategie, "Complex", 7))
 		radix_bin_sort(a, b, oplist);
 	else
-        adaptive_handler(state ,a, b, disorder, oplist);
+		adaptive_handler(state, a, b, disorder, oplist);
 }
 
 int	main(int ac, char **av)
@@ -71,7 +71,7 @@ int	main(int ac, char **av)
 		return (0);
 	init_once(&state, &a, &b);
 	if (parse_input(ac, av, &state, &a))
-        fail(&a, &b);
+		fail(&a, &b);
 	oplist = new_oplist();
 	disorder = compute_disorder(&a, a.size);
 	compute_rank(&a);

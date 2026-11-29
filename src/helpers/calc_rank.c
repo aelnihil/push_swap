@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void compute_bucket_rank_fallback(t_stack *s)
+void	compute_bucket_rank_fallback(t_stack *s)
 {
 	t_node	*curr;
 	t_node	*compare;
@@ -42,8 +42,8 @@ void compute_bucket_rank_fallback(t_stack *s)
 
 void	compute_rank(t_stack *s)
 {
-	t_node  **arr;
-	size_t  i;
+	t_node	**arr;
+	size_t	i;
 
 	arr = to_sorted_array(s);
 	if (!arr)
