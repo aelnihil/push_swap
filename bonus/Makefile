@@ -1,7 +1,7 @@
 NAME = ../checker
 
 CC = cc
-FLAGS = -Wall -Wextra -Werror -g
+FLAGS = -Wall -Wextra -Werror 
 
 LIBFT_HEADER = ../libft
 PRINTF_HEADER = ../libft/ft_printf/include
