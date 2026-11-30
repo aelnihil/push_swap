@@ -14,15 +14,15 @@
 
 static int	parse_flag(char *arg, t_bench *bench)
 {
-	if (!ft_memcmp(arg, "--simple", 9))
+	if (!ft_strncmp(arg, "--simple", 9))
 		bench->strategie = "Simple / O(nˆ2)\n";
-	else if (!ft_memcmp(arg, "--medium", 9))
+	else if (!ft_strncmp(arg, "--medium", 9))
 		bench->strategie = "Medium / O(n√n)\n";
-	else if (!ft_memcmp(arg, "--complex", 10))
+	else if (!ft_strncmp(arg, "--complex", 10))
 		bench->strategie = "Complex / O(n log n)\n";
-	else if (!ft_memcmp(arg, "--adaptive", 11))
+	else if (!ft_strncmp(arg, "--adaptive", 11))
 		bench->strategie = "adaptive\n";
-	else if (!ft_memcmp(arg, "--bench", 8))
+	else if (!ft_strncmp(arg, "--bench", 8))
 		bench->bench = 1;
 	else
 		return (0);
