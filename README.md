@@ -140,6 +140,7 @@ Each Learner suggests ideas and helped in the final Decisions and Code improvmen
 - to_sorted_array
 - Rotations Calculations
 - Vibe Coding a visulaizer
+> This project helped me understand lots of sorting algorithms, I implemented many of them to solve push_swap (including: turk, quicksort, and some custom algorithms that were either broken or worked very poorly), although they didn't survive our final decisions I learned a lot from them.
 ### ael-hamr
 - Project Structure
 - Input Parsing
