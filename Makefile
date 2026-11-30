@@ -19,7 +19,6 @@ SRC_RAW = main.c \
 	utils/ft_puterr.c \
 	parser.c \
 	utils/parse_number.c \
-	utils/stack_info.c \
 	utils/ft_ceil.c \
 	utils/ft_sqrt.c \
 	helpers/disorder.c \

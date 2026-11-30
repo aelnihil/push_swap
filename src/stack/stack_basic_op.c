@@ -12,6 +12,24 @@
 
 #include "push_swap.h"
 
+int	stack_has(t_stack *s, int value)
+{
+	t_node	*cur;
+
+	cur = s->top;
+	while (1)
+	{
+		if (!cur)
+			return (0);
+		if (cur->value == value)
+			return (1);
+		cur = cur->next;
+		if (cur == s->top)
+			break ;
+	}
+	return (0);
+}
+
 void	push_bottom(t_stack *s, t_node *node)
 {
 	if (s->size == 0)
