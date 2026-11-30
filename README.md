@@ -174,4 +174,4 @@ Each Learner suggests ideas and helped in the final Decisions and Code improvmen
 - Medium Sort
 - Complex Sort
 - Bonus Checker
-> as my friend said on top this project helped use discover a lot of sorting techniques specially when you first time working with a stack instead of an array it made so fun that we learned new stuff about how to use the same concepts in arrays and translate it to stack operations the project also introduce big O notations to us which is a fun subject we learned from and we will keep learning from in the future.
+> As my friend said above, this project helped us discover a lot of sorting techniques, especially since it was our first time working with a stack instead of an array. It made learning really fun: we figured out how to take the same concepts we use with arrays and translate them into push_swap stack operations. The project also introduced us to Big O notation, which is a fascinating subject. We learned a lot from it, and we'll keep learning from it in the future.
