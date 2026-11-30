@@ -15,10 +15,8 @@
 static void	push_chunk(t_stack *a, t_stack *b, size_t range, t_oplist *oplist)
 {
 	size_t	pushed;
-	size_t	limit;
 
 	pushed = 0;
-	limit = range;
 	while (a->size)
 	{
 		if (a->top->sorted_index <= range + pushed)
