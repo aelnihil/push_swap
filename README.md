@@ -2,7 +2,77 @@
 
 ## Description
 
+`push_swap` is a sorting-algorithm project. You are given a stack of random, distinct integers (stack A) and an empty second stack (stack B), and a fixed set of stack operations: `sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`. The goal is to sort stack A in ascending order using only these operations, moving values back and forth between A and B as needed.
+ 
+The real challenge isn't sorting itself, it's sorting in as few operations as possible. That constraint rules out naive approaches and pushes you toward designing a strategy: choosing how to split, rotate and push numbers so the total operation count stays low even as the input grows. We aimed to stay under 5500 operations for 500 random numbers.
+ 
+The repository contains:
+- `push_swap`: reads a list of integers and prints the sequence of operations that sorts them.
+- `checker`: replays a sequence of operations against a stack and reports whether it ends up sorted.
+- An online visualizer (see [Resources](#resources)) built to work out and debug sorting strategies by hand before implementing them in C.
+
+
+### Operations
+- `sa` (swap a): Swap the first two elements at the top of stack a. Do nothing if there is only one or no elements.
+- `sb` (swap b): Swap the first two elements at the top of stack b. Do nothing if there is only one or no elements.
+- `ss` : sa and sb at the same time.
+- `pa` (push a): Take the first element at the top of b and put it at the top of a. Do nothing if b is empty.
+- `pb` (push b): Take the first element at the top of a and put it at the top of b. Do nothing if a is empty.
+- `ra` (rotate a): Shift up all elements of stack a by one. The first element becomes the last one.
+- `rb` (rotate b): Shift up all elements of stack b by one. The first element becomes the last one.
+- `rr` : ra and rb at the same time.
+- `rra` (reverse rotate a): Shift down all elements of stack a by one. The last element becomes the first one.
+- `rrb` (reverse rotate b): Shift down all elements of stack b by one. The last element becomes the first one.
+- `rrr` : rra and rrb at the same time.
+
+## What disorder is
+Disorder is a number between 0 and 1 that says how far the input is from being sorted. 0 means already sorted, 1 means completely reversed, and a random shuffle is around 0.5. We calculate it by looking at every pair of numbers and counting the “wrong” ones.
+
+
 ## Instructions
+
+### Compilation
+```sh
+make
+```
+builds `push_swap` at the root of the repository.
+
+```sh
+make bonus
+```
+builds `checker` at the root of the repository.
+
+other make rules:
+```sh
+make clean  # cleans all object files
+make fclean # cleans objects and executables
+make re     # cleans and rebuilds
+```
+ 
+### Running push_swap
+```sh
+./push_swap "2 1 3 6 5 8"
+# or
+./push_swap 2 1 3 6 5 8
+```
+Prints the list of operations needed to sort the given numbers, one per line, to stdout. With no arguments, or with an already-sorted list, it prints nothing.
+ 
+Passing anything that isn't a valid list of distinct integers (duplicates, non-numeric tokens, values outside `int` range) causes it to print `Error` to stderr and exit.
+
+### Flags:
+You can run `./push_swap` executable with these optional flags:
+- `--bench`: Benchmark mode displays the disorder, strategy, and operation count.
+- `--simple`: Forces the use of your O(n^2) algorithm.
+- `--medium`: Forces the use of your O(n √ n) algorithm.
+- `--complex`: Forces the use of your O(n log n) algorithm.
+- `--adaptive`: (default) chooses the strategy based on the computed disorder.
+ 
+### Checking a result
+```sh
+ARG="2 1 3 6 5 8"
+./push_swap $ARG | ./checker $ARG
+```
+`checker` replays the operations produced by `push_swap` against the same starting stack and prints `OK` if stack A ends up sorted (and stack B empty), or `KO` otherwise.
 
 ## Resources
 - [https://en.wikipedia.org/wiki/Pancake\_sorting](https://en.wikipedia.org/wiki/Pancake_sorting): A problem that is very similar to push\_swap in terms of that your only goal is to find the minimum number of ops.
@@ -10,120 +80,70 @@
 - [YT: Quicksort: Partitioning an array](https://youtu.be/MZaf_9IZCrc): Good and simple visualization of Lomuto partitioning.
 
 Try our **Push_swap Visualizer** online:
-- [Launch Our Push\_swap Visualizer](https://push-swap-visualizer.netlify.app)
+- [Our Push\_swap Visualizer](https://push-swap-visualizer.netlify.app)
 
 ## Algorithms Explanation
 
-We represent each operation in an ENUM to speed up comparisions.
-
-### Selection Sort
-
-- Select the min number and the second min number.
-- `min->next` == `second` ? min = second; find next second min; repeat :
-	- rotate till second is at the top;
-	- push to stack b;
-	- move min to the bottom; then push back to a;
-	- min = second; find next second min; repeat untill min == max;
-- finally: rotate untill the minimum is the new top
-
-#### Other Algo
-- Select the min number and push it into the stack B
+### Simple Sort O(n^2) 
+- while A->size > 3:
+    - Select the min number from stack A
+    - calculate its rotations to the top
+    - push it into the stack B
 - If stack A has 3 numbers, sort them with `sort_3`
-- Push all numbers from stack B to stack A
+- Push all numbers back from stack B to stack A
 
-### Turk Sort
+#### Moves Complexity
+- N: for finding the min
+- N/2: rotations
+- N: push back to a
 
-steps:
-- push the first two nodes to stack B
-- set min targets to all nodes in stack A pointing to stack B
-- calculate the cheapest move to push to b
-- perform the move
-- if stack A has 3 nodes, sort\_3(stack\_a),
+O(N * N/2 + N) => O(N^2)
 
-```
-sort_3(stack):
-	if stack->top > stack->bottom:
-		rotate_stack(stack)
+### Medium Sort  O(n √ n) 
 
-	if stack->top > stack->top->next:
-		swap_stack(stack)
-	if stack->top->next > stack->bottom:
-		swap_stack(stack)
-		rotate_stack(stack)
-	# else the stack is sorted in max 2 steps
-```
+### Complex Sort O(n log n)
 
-```
-// get target from b to a
-get_target_max(n, stack_a):
-	found_a_target? = 0;
-	foreach node in stack:
-		if node > n:
-			if found_a_target && node < n->target:
-				n->target = node
-			else if !found_a_target
-				n->target = node
-				found_a_target = 1;
-	if !found_a_target:
-		n->target = get_stack_min(stack)
-```
-
-```
-// get target from a to b
-get_target_min(n, stack_b):
-	found_a_target? = 0;
-	foreach node in stack_b:
-		if node < n:
-			if found_a_target && node > n->target:
-				n->target = node
-			else if !found_a_target
-				n->target = node
-				found_a_target = 1;
-	if !found_a_target:
-		n->target = get_stack_max(stack);
-```
-
+### Optimizations
+Smart Directions:
 ```
 calculate_rotations_up(stack, node):
-	index = get_node_index(stack, node)
-
-	if index < ceil(stack->size / 2): return index;
-	else: return stack->size - index
+	if node->index <= floor(stack->size / 2): return index;
+	else: return stack->size - node->index
 ```
-
+Compression Rules:
 ```
-get_node_up_rotation(stack, node):
-	index = get_node_index(stack, node)
-	if index < ceil(stack->size / 2): &rotate # <- function
-	else: &reverse_rotate
+sa, sa | sb, sb => cancel both
+pa + pb | pb + pa =>> cancel both
+ra + rb => replace with rr
+rra + rrb => replace with rrr
+sa + sb => replace with ss
+ra + pb + rra => sa + pb
+rb + pa + rrb => sb + pa
 ```
-```
-calculate_rotations_down(stack, node):
-	index = get_node_index(stack, node)
-	if index > floor(stack->size / 2): return index + 1
-	else: return stack->size - index - 1
-```
-```
-get_node_down_rotatation():
-	index = get_node_index(stack, node)
-
-	if index > floor(stack->size / 2): &rotate # <- function
-	else: &reverse_rotate
-```
-
-```
-when calculating the cost for a + b, we should check the direction of both, if both had the same rotation type we cancel min(a, b) + abs(a - b)
-Normalize Operations (Compression):
-	if pa, pb | pb, pa -> remove both
-	if ra, rb -> replace with rr
-	if rra, rrb -> replace with rrr
-	if sa, sb -> replace with ss
-	if sa, sa || sb, sb -> remove one
-```
+- For fast min or max selection we sort all the nodes in an array using regular Quicksort and then we can find the minimum value at index `0` and the maximum value at index `size - 1`.
 
 ### AI Usage:
+- AI was used to quickly generate a web app visualizer using this prompt:
 **Prompt**:
 ```prompt
 I want a web app that will help me visualize push_swap by manually pressing buttons to perform push_swap's commands untill I the strategy to go with. I want the app to provide functionality of generating random numbers of n lengths that are distinct, and I want it to keep a log of the actions I performed that can be cleared, the app should also allow for custom numbers input that should be validated to see if any numbers are repeated. make it simple app with smooth animations to visualize the rotation, swapping and pushing
 ```
 ![push swap visulaizer by claude](https://push-swap-visualizer.netlify.app/screenshot.png)
+- Better understanding of big O notation
+
+## Learners Contributions
+Each Learner suggests ideas and helped in the final Decisions and Code improvments.
+### idouiri
+- operations
+- Simple Sort
+- Compression
+- to_sorted_array
+- Rotations Calculations
+- Vibe Coding a visulaizer
+### ael-hamr
+- Project Structure
+- Input Parsing
+- Bench
+- Medium Sort
+- Complex Sort
+- Bonus Checker

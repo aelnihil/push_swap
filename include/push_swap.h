@@ -47,10 +47,8 @@ typedef struct s_oplist
 typedef struct s_node
 {
 	int				value;
-	size_t			cost;
 	size_t			curr_index;
 	size_t			sorted_index;
-	struct s_node	*target;
 	struct s_node	*next;
 	struct s_node	*prev;
 }					t_node;
