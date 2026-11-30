@@ -78,6 +78,7 @@ ARG="2 1 3 6 5 8"
 - [https://en.wikipedia.org/wiki/Pancake\_sorting](https://en.wikipedia.org/wiki/Pancake_sorting): A problem that is very similar to push\_swap in terms of that your only goal is to find the minimum number of ops.
 - [https://medium.com/@ulysse.gks/push-swap-in-less-than-4200-operations-c292f034f6c0](https://medium.com/@ulysse.gks/push-swap-in-less-than-4200-operations-c292f034f6c0)
 - [YT: Quicksort: Partitioning an array](https://youtu.be/MZaf_9IZCrc): Good and simple visualization of Lomuto partitioning.
+- [YT: Time Complexity playlist](https://youtube.com/playlist?list=PLKEhaiVaGhXIBTDi4EKKQT7lomRtFqFSB&si=uiGN4vDQOYIb2nj7)
 
 Try our **Push_swap Visualizer** online:
 - [Our Push\_swap Visualizer](https://push-swap-visualizer.netlify.app)
@@ -100,8 +101,33 @@ Try our **Push_swap Visualizer** online:
 O(N * N/2 + N) => O(N^2)
 
 ### Medium Sort  O(n √ n) 
+- give every number in A it's rank 0 to n - 1
+- range = chunk_size (n / sqrt(n))
+    while (A-top exist)
+        if (element rank) < range
+            pb
+        else ra 
+- then retrieve all the elements from B by searching for the biggest elements in stack B and push it back to stack A
+#### Moves Complexity
+- 2n: push every element in b and retrieve it back to a
+- 2n√n: skip elements that dosn't belong to the current range
+
+2n + 2n√n => n√n
 
 ### Complex Sort O(n log n)
+- For each `bit` , starting from the lowest one, we go through all of A. If the bit of the top number is 0, we push it to B. If it’s 1, we rotate A to leave it there. When we’ve been through everything, we push all of B back to A. After the last bit, A is sorted.
+- repeat from bit 0 to max_bits -1
+    - repeat for n times:
+        - if element top of A rank first bit == 0 (top & 1)
+            pb
+        - else 
+            ra
+        - then retrieve all the elements to a
+#### Moves Complexity
+- N: number of elements in the stack
+- log N: Number of bits iterations is about log n each time
+
+N × log N  => N log N
 
 ### Optimizations
 Smart Directions:
@@ -148,3 +174,4 @@ Each Learner suggests ideas and helped in the final Decisions and Code improvmen
 - Medium Sort
 - Complex Sort
 - Bonus Checker
+> as my friend said on top this project helped use discover a lot of sorting techniques specially when you first time working with a stack instead of an array it made so fun that we learned new stuff about how to use the same concepts in arrays and translate it to stack operations the project also introduce big O notations to us which is a fun subject we learned from and we will keep learning from in the future.
