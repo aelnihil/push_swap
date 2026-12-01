@@ -12,28 +12,15 @@
 
 #include "push_swap.h"
 
-static int	bits_counter(int n)
-{
-	int	bits;
-
-	bits = 0;
-	while (n)
-	{
-		n = n >> 1;
-		bits++;
-	}
-	return (bits);
-}
-
 void	complex_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 {
-	int		counter;
 	int		i;
 	size_t	j;
+	size_t	max_rank;
 
-	counter = bits_counter(a->size - 1);
 	i = 0;
-	while (i < counter)
+	max_rank = a->size - 1;
+	while (max_rank >> i)
 	{
 		j = a->size;
 		while (j--)
