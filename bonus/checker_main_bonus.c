@@ -25,7 +25,7 @@ static char	*get_op(char *op)
 	char	*ops;
 
 	ops = "pa\npb\nsa\nsb\nss\nra\nrb\nrr\nrra\nrrb\nrrr\n";
-	if (ft_strnstr(ops, op, ft_strlen(ops)))
+	if (ft_strnstr(ops, op, ft_strlen(ops)) && ft_strlen(ops) >= 3)
 		return (op);
 	return (NULL);
 }
