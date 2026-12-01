@@ -112,7 +112,6 @@ void				push_to(t_stack *dest, t_stack *src, t_oplist *oplist);
 void				rotate(t_stack *s, t_oplist *oplist);
 void				reverse_rotate(t_stack *s, t_oplist *oplist);
 void				swap(t_stack *s, t_oplist *oplist);
-t_node				*find_max(t_stack *s);
 void				compute_rank(t_stack *s);
 void				init_curr_index(t_stack *s);
 t_node				**to_sorted_array(t_stack *s);

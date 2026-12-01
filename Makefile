@@ -22,7 +22,6 @@ SRC_RAW = main.c \
 	utils/ft_ceil.c \
 	utils/ft_sqrt.c \
 	helpers/disorder.c \
-	helpers/find_max.c \
 	helpers/get_rotations_top.c \
 	helpers/init_curr_index.c \
 	helpers/calc_rank.c \

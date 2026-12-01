@@ -31,7 +31,7 @@ void	complex_sort(t_stack *a, t_stack *b, t_oplist *oplist)
 	int		i;
 	size_t	j;
 
-	counter = bits_counter(find_max(a)->sorted_index);
+	counter = bits_counter(a->size - 1);
 	i = 0;
 	while (i < counter)
 	{
